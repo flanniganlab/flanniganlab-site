@@ -326,9 +326,9 @@ main:focus {
 
 .hero-covers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
-  max-width: 50rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+  max-width: 100%;
 }
 
 .hero-cover-card {
@@ -1421,6 +1421,12 @@ main:focus {
 
   .hero-cover-card {
     padding: 0.28rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  .hero-covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .pub-card {

@@ -26,6 +26,16 @@
         "image": "assets/img/publications/jpca-cover-2020.jpg",
         "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) illustrating femtosecond pump-probe electron imaging of acoustic waves across a stepped crystal.",
         "url": "https://doi.org/10.1021/acs.jpca.9b12026"
+      },
+      {
+        "image": "assets/img/publications/jpca-cover-2016.jpg",
+        "image_alt": "Front cover of The Journal of Physical Chemistry A (May 26, 2016) illustrating discrete chromatic aberration from photoinduced electron-photon interactions and energy-gain/loss sidebands in an ultrafast electron microscope.",
+        "url": "https://doi.org/10.1021/acs.jpca.6b02916"
+      },
+      {
+        "image": "assets/img/publications/acr-cover-2012.jpg",
+        "image_alt": "Front cover of Accounts of Chemical Research (October 2012) showing a vertical time-series stack of false-colored 4D ultrafast electron microscopy spatial maps capturing transient nanoscale dynamics.",
+        "url": "https://doi.org/10.1021/ar3001684"
       }
     ]
   },
