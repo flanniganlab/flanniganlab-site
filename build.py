@@ -207,7 +207,7 @@ def render_avatar(name: str, photo, photo_alt, size_class: str, context: str) ->
             f"<span>{initials}</span></div>"
         )
     rel_path, clean_alt = validate_image_and_alt(photo, photo_alt, context)
-    w_px, h_px = ("148", "197") if size_class == "avatar-lg" else ("60", "60")
+    w_px, h_px = ("148", "197") if size_class == "avatar-lg" else ("108", "144")
     return (
         f'<img class="avatar avatar-photo {size_class}" '
         f'src="{html.escape(rel_path, quote=True)}" '

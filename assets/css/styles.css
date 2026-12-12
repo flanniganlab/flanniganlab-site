@@ -907,6 +907,14 @@ main:focus {
   box-shadow: var(--shadow-card);
 }
 
+.member-card .avatar-photo.avatar-md {
+  width: 6.75rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
 /* PI Card */
 .pi-card {
   display: grid;
@@ -973,14 +981,14 @@ main:focus {
 /* Current Researchers Grid */
 .team-current-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .member-card {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.15rem;
   padding: 1.25rem 1.35rem;
   background-color: var(--bg-page);
   border: 1px solid var(--border-light);
@@ -1370,6 +1378,7 @@ main:focus {
   }
 
   .pi-details-grid,
+  .team-current-grid,
   .alumni-grid {
     grid-template-columns: 1fr;
   }
