@@ -220,6 +220,21 @@ def esc(value: str) -> str:
     return html.escape(value, quote=True)
 
 
+def esc_rich(value: str, context: str = "text") -> str:
+    """HTML-escapes text while permitting balanced inline <sub> and <sup> tags."""
+    if value.count("<sub>") != value.count("</sub>"):
+        raise BuildValidationError(f"{context}: unbalanced <sub>...</sub> tags in '{value}'.")
+    if value.count("<sup>") != value.count("</sup>"):
+        raise BuildValidationError(f"{context}: unbalanced <sup>...</sup> tags in '{value}'.")
+    escaped = html.escape(value, quote=True)
+    return (
+        escaped.replace("&lt;sub&gt;", "<sub>")
+        .replace("&lt;/sub&gt;", "</sub>")
+        .replace("&lt;sup&gt;", "<sup>")
+        .replace("&lt;/sup&gt;", "</sup>")
+    )
+
+
 def render_site_meta(meta: dict) -> dict:
     if not isinstance(meta, dict):
         raise BuildValidationError("data/site_meta.json root must be a JSON object.")
@@ -286,7 +301,9 @@ def render_site_meta(meta: dict) -> dict:
         overview, "paragraphs", "site_meta.overview", allow_empty=bool(overview_lead_html)
     )
     overview_paras_html = "\n          ".join(
-        f"<p>{esc(str(p).strip())}</p>" for p in overview_paras if str(p).strip()
+        f"<p>{esc_rich(str(p).strip(), 'site_meta.overview')}</p>"
+        for p in overview_paras
+        if str(p).strip()
     )
 
     # External profile links
@@ -447,7 +464,9 @@ def render_research(research: dict) -> dict:
         tags_html = ""
         if tags:
             pills = "".join(
-                f'<li class="tag-pill">{esc(str(t).strip())}</li>' for t in tags if str(t).strip()
+                f'<li class="tag-pill">{esc_rich(str(t).strip(), ctx)}</li>'
+                for t in tags
+                if str(t).strip()
             )
             tags_html = f'<ul class="tag-list" aria-label="Keywords">{pills}</ul>'
 
@@ -456,8 +475,8 @@ def render_research(research: dict) -> dict:
             f"{fig_html}"
             f'<div class="thrust-body">'
             f'<p class="thrust-number">Research Thrust 0{idx}</p>'
-            f"<h3>{esc(title)}</h3>"
-            f"<p>{esc(summary)}</p>"
+            f"<h3>{esc_rich(title, ctx)}</h3>"
+            f"<p>{esc_rich(summary, ctx)}</p>"
             f"{tags_html}"
             f"</div>"
             f"</article>"
@@ -486,15 +505,17 @@ def render_research(research: dict) -> dict:
 
         specs_html = ""
         if specs:
-            items = "".join(f"<li>{esc(str(s).strip())}</li>" for s in specs if str(s).strip())
+            items = "".join(
+                f"<li>{esc_rich(str(s).strip(), ctx)}</li>" for s in specs if str(s).strip()
+            )
             specs_html = f'<ul class="spec-list">{items}</ul>'
 
         inst_cards.append(
             f'<article class="instrument-card">'
             f"{fig_html}"
             f'<p class="instrument-category">{esc(cat)}</p>'
-            f"<h3>{esc(title)}</h3>"
-            f"<p>{esc(desc)}</p>"
+            f"<h3>{esc_rich(title, ctx)}</h3>"
+            f"<p>{esc_rich(desc, ctx)}</p>"
             f"{specs_html}"
             f"</article>"
         )
@@ -562,10 +583,10 @@ def render_publications(pub_data: dict) -> dict:
                 f'<span class="pub-year">{year}</span>'
                 f"{badge_html}"
                 f"</div>"
-                f'<h3><a href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></h3>'
+                f'<h3><a href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">{esc_rich(title, ctx)}</a></h3>'
                 f'<p class="pub-authors">{esc(authors)}</p>'
-                f'<p class="pub-citation">{esc(journal)} <strong>{year}</strong>, {esc(citation_detail)}</p>'
-                f'<p class="pub-takeaway">{esc(takeaway)}</p>'
+                f'<p class="pub-citation">{esc(journal)} <strong>{year}</strong>, {esc_rich(citation_detail, ctx)}</p>'
+                f'<p class="pub-takeaway">{esc_rich(takeaway, ctx)}</p>'
                 f'<div class="pub-links">'
                 f'<a class="pub-doi-link" href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">'
                 f'Read Publication (DOI)<span aria-hidden="true"> &rarr;</span></a>'
@@ -681,11 +702,17 @@ def render_team(team: dict, scholar_url) -> dict:
         if not a_year:
             raise BuildValidationError(f"{ctx}: 'year' is required.")
         thesis = alum.get("thesis")
-        thesis_html = (
-            f'<span class="alumni-thesis">Thesis: <em>&ldquo;{esc(str(thesis).strip())}&rdquo;</em></span>'
-            if isinstance(thesis, str) and thesis.strip()
-            else ""
-        )
+        thesis_url = alum.get("thesis_url")
+        thesis_html = ""
+        if isinstance(thesis, str) and thesis.strip():
+            thesis_inner = f'<em>&ldquo;{esc_rich(thesis.strip(), ctx)}&rdquo;</em>'
+            if thesis_url is not None and str(thesis_url).strip() != "":
+                clean_turl = validate_url(str(thesis_url), f"{ctx}.thesis_url")
+                thesis_inner = (
+                    f'<a href="{esc(clean_turl)}" target="_blank" rel="noopener noreferrer">'
+                    f"{thesis_inner}</a>"
+                )
+            thesis_html = f'<span class="alumni-thesis">Thesis: {thesis_inner}</span>'
         employer = alum.get("employer")
         employer_html = (
             f'<span class="alumni-employer">Current: {esc(str(employer).strip())}</span>'
@@ -712,6 +739,9 @@ def render_team(team: dict, scholar_url) -> dict:
 def main() -> None:
     if not TEMPLATE_PATH.is_file():
         fail(f"Missing HTML template: {TEMPLATE_PATH}")
+    for fav_rel in ("favicon.ico", "assets/img/favicon.svg", "assets/img/apple-touch-icon.png"):
+        if not (ROOT / fav_rel).is_file():
+            fail(f"Missing required favicon asset: {fav_rel}")
 
     try:
         site_meta = load_json("site_meta.json")

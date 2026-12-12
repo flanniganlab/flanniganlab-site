@@ -45,13 +45,15 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2025,
       "thesis": "Development of Off-Axis Photoemission for 4-Dimensional Ultrafast Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/271372",
       "employer": null
     },
     {
       "name": "P. Ela Engen",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2023,
-      "thesis": "Elucidation of Charge Density Wave Stability and Defect Interactions in the Highly-Ordered Structural Transition Metal Dichalcogenide System 1T-TaS2",
+      "thesis": "Elucidation of Charge Density Wave Stability and Defect Interactions in the Highly-Ordered Structural Transition Metal Dichalcogenide System 1T-TaS<sub>2</sub>",
+      "thesis_url": "https://hdl.handle.net/11299/257007",
       "employer": "Middle School Science Teacher, Star of the North Academy"
     },
     {
@@ -59,6 +61,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2023,
       "thesis": "Ultrafast Polar Vortex Dynamics on PTO/STO Superlattices: Instrument and Method Development for High-Resolution UEM",
+      "thesis_url": "https://hdl.handle.net/11299/273533",
       "employer": "Senior Product Engineer, Analog Devices"
     },
     {
@@ -66,6 +69,7 @@
       "role": "Ph.D., Chemical Engineering",
       "year": 2022,
       "thesis": "Towards the Ultimate Spatiotemporal Resolutions in Low Repetition Rate, Laser Based Ultrafast Electron Microscopy: Theoretical and Experimental",
+      "thesis_url": "https://hdl.handle.net/11299/250058",
       "employer": "Postdoctoral Associate, École Polytechnique Fédérale de Lausanne (EPFL)"
     },
     {
@@ -73,6 +77,7 @@
       "role": "M.S., Materials Science and Engineering",
       "year": 2022,
       "thesis": null,
+      "thesis_url": null,
       "employer": null
     },
     {
@@ -80,6 +85,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2021,
       "thesis": "Quantification of Coherent Acoustic Phonon Dynamics with Ultrafast Electron Scattering",
+      "thesis_url": "https://hdl.handle.net/11299/224976",
       "employer": "Postdoctoral Associate, Columbia University"
     },
     {
@@ -87,6 +93,7 @@
       "role": "Ph.D., Chemical Engineering",
       "year": 2021,
       "thesis": "The Use of Pulsed Electron Beams to Extend TEM Capabilities",
+      "thesis_url": "https://hdl.handle.net/11299/224553",
       "employer": "Energy Engineer, U.S. Department of Energy (Office of Policy)"
     },
     {
@@ -94,6 +101,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2021,
       "thesis": "Nanoscale Coherent Acoustic-Phonon Dynamics in Molybdenum Disulfide with Ultrafast Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/226663",
       "employer": "Assistant Professor, Department of Materials Science & Engineering, University of Maryland"
     },
     {
@@ -101,13 +109,15 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2021,
       "thesis": "Real-Space Imaging of Picosecond Structural Dynamics in Metals with Ultrafast Transmission Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/219315",
       "employer": "Research Scientist, Euclid Techlabs"
     },
     {
       "name": "Spencer A. Reisbick",
       "role": "Ph.D., Chemical Physics",
       "year": 2020,
-      "thesis": "Defect-Mediated Structural Dynamics in 1T-TaS2 Using Ultrafast Electron Microscopy",
+      "thesis": "Defect-Mediated Structural Dynamics in 1T-TaS<sub>2</sub> Using Ultrafast Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/217776",
       "employer": "Research Associate, Brookhaven National Laboratory"
     },
     {
@@ -115,6 +125,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2018,
       "thesis": "Probing the Crystallization Process and Morphology of Thin Films of Yttrium Iron Garnet on Non-Garnet Substrates with In Situ TEM Methods",
+      "thesis_url": "https://hdl.handle.net/11299/206280",
       "employer": "Assistant Scientist, Center for Nanoscale Materials, Argonne National Laboratory"
     },
     {
@@ -122,6 +133,7 @@
       "role": "Ph.D., Chemical Engineering",
       "year": 2017,
       "thesis": "Nanoscale Energy Transport Investigated with Ultrafast Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/191467",
       "employer": "Research Engineer, U.S. Army Research Laboratory"
     },
     {
@@ -129,6 +141,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
       "thesis": "Investigating Phonon Behavior in Heterogeneous Nanoscale Systems with Ultrafast Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/190448",
       "employer": "Remote Sensing Scientist, NASA Goddard Space Flight Center"
     },
     {
@@ -136,6 +149,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
       "thesis": "Photo-induced Structural Dynamics of Molybdenum Disulfide",
+      "thesis_url": "https://hdl.handle.net/11299/188927",
       "employer": "Associate Research Scientist, Dow Chemical"
     },
     {
@@ -143,6 +157,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
       "thesis": "The Investigation of New Magnetic Materials and Their Phenomena using Ultrafast Fresnel Transmission Electron Microscopy",
+      "thesis_url": "https://hdl.handle.net/11299/191448",
       "employer": "Managing Consultant Data Scientist, Berkeley Research Group"
     },
     {
@@ -150,6 +165,7 @@
       "role": "Postdoctoral Associate",
       "year": "2015–2016",
       "thesis": null,
+      "thesis_url": null,
       "employer": "Senior Research Engineer, 3M"
     },
     {
@@ -157,6 +173,7 @@
       "role": "Postdoctoral Associate",
       "year": "2014–2016",
       "thesis": null,
+      "thesis_url": null,
       "employer": "Staff Scientist, Physical Electronics"
     },
     {
@@ -164,6 +181,7 @@
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2016,
       "thesis": "Static and Dynamic Electron Microscopy Investigations at the Atomic and Ultrafast Scales",
+      "thesis_url": "https://hdl.handle.net/11299/182214",
       "employer": "Senior Process R&D Engineer, Micron Technology"
     },
     {
@@ -171,6 +189,7 @@
       "role": "M.S., Chemical Engineering",
       "year": 2016,
       "thesis": null,
+      "thesis_url": null,
       "employer": "Data Scientist, Citrine Informatics"
     },
     {
@@ -178,6 +197,7 @@
       "role": "M.S., Materials Science and Engineering",
       "year": 2015,
       "thesis": null,
+      "thesis_url": null,
       "employer": "Analysis and Testing Scientist, International Paper"
     }
   ]

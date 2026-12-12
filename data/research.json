@@ -20,7 +20,7 @@
       "keywords": [
         "Strongly Correlated Materials",
         "Perovskite Oxides",
-        "Charge-Density Waves (1T-TaS2)",
+        "Charge-Density Waves (1T-TaS<sub>2</sub>)",
         "Correlative UEM & Diffraction"
       ],
       "image": "assets/img/research/thrust-cdw-quantum.jpg",
@@ -58,7 +58,7 @@
       {
         "category": "4D Electron Optics Column",
         "title": "200 kV Ultrafast Transmission Electron Microscope",
-        "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond laser-driven photoemission operation with tailored truncated and graphite-encircled LaB6 cathodes and custom Wehnelt apertures.",
+        "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond laser-driven photoemission operation with tailored truncated and graphite-encircled LaB<sub>6</sub> cathodes and custom Wehnelt apertures.",
         "specs": [
           "Bright- & dark-field ultrafast real-space imaging",
           "Ultrafast selected-area & convergent-beam diffraction (U-SAED / U-CBED)",

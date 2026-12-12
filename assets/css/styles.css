@@ -79,6 +79,22 @@ img {
   display: block;
 }
 
+sub,
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.22em;
+}
+
+sup {
+  top: -0.45em;
+}
+
 a {
   color: var(--accent-primary);
   text-decoration-thickness: 0.08em;
@@ -1062,6 +1078,18 @@ main:focus {
   font-size: 0.86rem;
   line-height: 1.48;
   color: var(--text-secondary);
+}
+
+.alumni-thesis a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 76, 129, 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.alumni-thesis a:hover {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
 }
 
 .alumni-employer {
