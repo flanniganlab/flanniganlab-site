@@ -8,26 +8,29 @@
     "Graduate Faculty in Chemical Physics"
   ],
   "hero": {
-    "eyebrow": "Department of Chemical Engineering and Materials Science | University of Minnesota",
+    "eyebrow": null,
     "title": "Unraveling Ultrafast Responses in Electronic, Energy, and Quantum Materials",
     "subtitle": null,
     "covers": [
       {
         "image": "assets/img/publications/chemphyschem-cover-2025.jpg",
-        "image_alt": "Front cover of ChemPhysChem (Issue 5/2025) featuring a 3D cutaway of an ultrafast electron microscope cathode and Wehnelt assembly emitting purple femtosecond photoelectron packets."
+        "image_alt": "Front cover of ChemPhysChem (Issue 5/2025) featuring a 3D cutaway of an ultrafast electron microscope cathode and Wehnelt assembly emitting purple femtosecond photoelectron packets.",
+        "url": "https://doi.org/10.1002/cphc.202401032"
       },
       {
         "image": "assets/img/publications/jpcl-cover-2021.jpg",
-        "image_alt": "Front cover of The Journal of Physical Chemistry Letters (July 15, 2021) showing an undulating charge-density-wave potential landscape above a photoexcited atomic lattice."
+        "image_alt": "Front cover of The Journal of Physical Chemistry Letters (July 15, 2021) showing an undulating charge-density-wave potential landscape above a photoexcited atomic lattice.",
+        "url": "https://doi.org/10.1021/acs.jpclett.1c01673"
       },
       {
         "image": "assets/img/publications/jpca-cover-2020.jpg",
-        "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) illustrating femtosecond pump-probe electron imaging of acoustic waves across a stepped crystal."
+        "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) illustrating femtosecond pump-probe electron imaging of acoustic waves across a stepped crystal.",
+        "url": "https://doi.org/10.1021/acs.jpca.9b12026"
       }
     ]
   },
   "overview": {
-    "heading": "About the Laboratory",
+    "heading": "About the Lab",
     "lead": null,
     "paragraphs": [
       "The Flannigan Lab combines transmission electron microscopy with femtosecond laser systems (4D UEM) to directly image and diffract nonequilibrium atomic-to-nanoscale dynamics in space and time. By correlating local defect and interfacial structure with ultrafast lattice, charge, and phase responses, we investigate fundamental processes across perovskite oxides, 2D van der Waals crystals, wide-bandgap semiconductors, strongly correlated materials, and beam-sensitive matter. Alongside materials discovery, we advance pulsed-electron beam physics and build modern computational, Python-driven, and AI-enabled UEM frameworks for quantitative ultrafast imaging."

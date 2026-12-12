@@ -135,6 +135,7 @@ def render_media_figure(
     context: str,
     required: bool = False,
     lazy_img: bool = True,
+    allow_link: bool = False,
 ) -> str:
     video_val = entry.get("video")
     has_video = video_val is not None and (not isinstance(video_val, str) or video_val.strip() != "")
@@ -162,7 +163,17 @@ def render_media_figure(
     if entry.get("image") is not None:
         img_rel, img_alt = validate_image_and_alt(entry["image"], entry.get("image_alt"), context)
         lazy_attr = ' loading="lazy"' if lazy_img else ""
-        return f'<figure class="{figure_class}"><img src="{esc(img_rel)}" alt="{esc(img_alt)}"{lazy_attr}></figure>'
+        img_tag = f'<img src="{esc(img_rel)}" alt="{esc(img_alt)}"{lazy_attr}>'
+        raw_url = entry.get("url") if allow_link else None
+        if raw_url is not None and str(raw_url).strip() != "":
+            clean_url = validate_url(str(raw_url), f"{context}.url")
+            inner = (
+                f'<a class="hero-cover-link" href="{esc(clean_url)}" '
+                f'target="_blank" rel="noopener noreferrer">{img_tag}</a>'
+            )
+        else:
+            inner = img_tag
+        return f'<figure class="{figure_class}">{inner}</figure>'
 
     if required:
         raise BuildValidationError(f"{context}: must provide either 'image' or 'video' (+ 'video_poster').")
@@ -196,12 +207,12 @@ def render_avatar(name: str, photo, photo_alt, size_class: str, context: str) ->
             f"<span>{initials}</span></div>"
         )
     rel_path, clean_alt = validate_image_and_alt(photo, photo_alt, context)
-    px = "88" if size_class == "avatar-lg" else "60"
+    w_px, h_px = ("148", "197") if size_class == "avatar-lg" else ("60", "60")
     return (
         f'<img class="avatar avatar-photo {size_class}" '
         f'src="{html.escape(rel_path, quote=True)}" '
         f'alt="{html.escape(clean_alt, quote=True)}" '
-        f'width="{px}" height="{px}" loading="lazy">'
+        f'width="{w_px}" height="{h_px}" loading="lazy">'
     )
 
 
@@ -232,7 +243,10 @@ def render_site_meta(meta: dict) -> dict:
     hero = meta.get("hero")
     if not isinstance(hero, dict):
         raise BuildValidationError("site_meta.hero must be an object.")
-    hero_eyebrow = require_non_empty_str(hero, "eyebrow", "site_meta.hero")
+    raw_eyebrow = hero.get("eyebrow")
+    hero_eyebrow_html = ""
+    if raw_eyebrow is not None and str(raw_eyebrow).strip():
+        hero_eyebrow_html = f'<p class="hero-eyebrow">{esc(str(raw_eyebrow).strip())}</p>'
     hero_title = require_non_empty_str(hero, "title", "site_meta.hero")
     raw_subtitle = hero.get("subtitle")
     hero_subtitle_html = ""
@@ -244,7 +258,9 @@ def render_site_meta(meta: dict) -> dict:
         ctx = f"site_meta.hero.covers[{idx}]"
         if not isinstance(item, dict):
             raise BuildValidationError(f"{ctx} must be an object.")
-        covers_parts.append(render_media_figure(item, "hero-cover-card", ctx, required=True, lazy_img=False))
+        covers_parts.append(
+            render_media_figure(item, "hero-cover-card", ctx, required=True, lazy_img=False, allow_link=True)
+        )
 
     hero_featured_video_html = ""
     if hero.get("video") is not None and (not isinstance(hero.get("video"), str) or hero.get("video").strip() != ""):
@@ -381,7 +397,7 @@ def render_site_meta(meta: dict) -> dict:
         "META_DESCRIPTION": esc(meta_desc),
         "GROUP_NAME": esc(group_name),
         "AFFILIATION_SHORT": esc(affiliation_line),
-        "HERO_EYEBROW": esc(hero_eyebrow),
+        "HERO_EYEBROW_HTML": hero_eyebrow_html,
         "HERO_TITLE": esc(hero_title),
         "HERO_SUBTITLE_HTML": hero_subtitle_html,
         "HERO_FEATURED_VIDEO_HTML": hero_featured_video_html,
@@ -498,7 +514,10 @@ def render_publications(pub_data: dict) -> dict:
         raise BuildValidationError("data/publications.json root must be a JSON object.")
 
     heading = require_non_empty_str(pub_data, "heading", "publications")
-    intro = require_non_empty_str(pub_data, "intro", "publications")
+    raw_intro = pub_data.get("intro")
+    intro_html = ""
+    if raw_intro is not None and str(raw_intro).strip():
+        intro_html = f'<p class="section-intro">{esc(str(raw_intro).strip())}</p>'
     items = require_list(pub_data, "papers", "publications")
 
     seen_ids = set()
@@ -560,7 +579,7 @@ def render_publications(pub_data: dict) -> dict:
 
     return {
         "PUBLICATIONS_HEADING": esc(heading),
-        "PUBLICATIONS_INTRO": esc(intro),
+        "PUBLICATIONS_INTRO_HTML": intro_html,
         "PUBLICATIONS_GRID_HTML": "\n          ".join(featured_cards),
     }
 
@@ -661,17 +680,24 @@ def render_team(team: dict, scholar_url) -> dict:
         a_year = str(alum.get("year", "")).strip()
         if not a_year:
             raise BuildValidationError(f"{ctx}: 'year' is required.")
-        note = alum.get("note")
-        note_html = (
-            f'<span class="alumni-note">{esc(str(note).strip())}</span>'
-            if isinstance(note, str) and note.strip()
+        thesis = alum.get("thesis")
+        thesis_html = (
+            f'<span class="alumni-thesis">Thesis: <em>&ldquo;{esc(str(thesis).strip())}&rdquo;</em></span>'
+            if isinstance(thesis, str) and thesis.strip()
+            else ""
+        )
+        employer = alum.get("employer")
+        employer_html = (
+            f'<span class="alumni-employer">Current: {esc(str(employer).strip())}</span>'
+            if isinstance(employer, str) and employer.strip()
             else ""
         )
         alumni_items.append(
             f'<li class="alumni-item">'
             f'<span class="alumni-name">{esc(a_name)}</span>'
             f'<span class="alumni-degree">{esc(a_role)} ({esc(a_year)})</span>'
-            f"{note_html}"
+            f"{thesis_html}"
+            f"{employer_html}"
             f"</li>"
         )
 

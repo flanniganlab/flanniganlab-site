@@ -51,7 +51,7 @@
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-eyebrow">{{HERO_EYEBROW}}</p>
+          {{HERO_EYEBROW_HTML}}
           <h1 id="hero-heading">{{HERO_TITLE}}</h1>
           {{HERO_SUBTITLE_HTML}}
           <div class="hero-actions">
@@ -79,9 +79,9 @@
       <div class="container">
         <div class="section-header section-header-split">
           <div>
-            <p class="section-kicker">Selected Literature</p>
+            <p class="section-kicker">Select Literature</p>
             <h2 id="publications-heading">{{PUBLICATIONS_HEADING}}</h2>
-            <p class="section-intro">{{PUBLICATIONS_INTRO}}</p>
+            {{PUBLICATIONS_INTRO_HTML}}
           </div>
           <div class="publications-header-links">
             {{PUBLICATIONS_HEADER_LINKS_HTML}}

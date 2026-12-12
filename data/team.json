@@ -6,8 +6,8 @@
     "bio": "David J. Flannigan joined the University of Minnesota faculty in 2012 after completing postdoctoral research in 4D ultrafast electron microscopy with Nobel Laureate Ahmed H. Zewail at the California Institute of Technology and earning his Ph.D. in Chemistry with Kenneth S. Suslick at the University of Illinois at Urbana-Champaign. At Minnesota, the Flannigan Lab pioneers high-resolution ultrafast electron imaging, diffraction, and beam-physics methodologies for nonequilibrium materials science.",
     "email": "flan0076@umn.edu",
     "orcid_url": "https://orcid.org/0000-0002-1829-1868",
-    "photo": null,
-    "photo_alt": null,
+    "photo": "assets/img/team/david-flannigan.jpg",
+    "photo_alt": "Studio portrait of Prof. David J. Flannigan",
     "education": [
       "Senior Postdoctoral Scholar & Postdoctoral Scholar, California Institute of Technology (A. H. Zewail), 2007–2012",
       "Ph.D. in Chemistry, University of Illinois at Urbana-Champaign (K. S. Suslick), 2006",
@@ -43,86 +43,142 @@
     {
       "name": "Simon A. Willis",
       "role": "Ph.D., Materials Science and Engineering",
-      "year": 2024,
-      "note": "Wehnelt & Off-Axis Photoemission Physics in 4D UEM"
+      "year": 2025,
+      "thesis": "Development of Off-Axis Photoemission for 4-Dimensional Ultrafast Electron Microscopy",
+      "employer": null
+    },
+    {
+      "name": "P. Ela Engen",
+      "role": "Ph.D., Materials Science and Engineering",
+      "year": 2023,
+      "thesis": "Elucidation of Charge Density Wave Stability and Defect Interactions in the Highly-Ordered Structural Transition Metal Dichalcogenide System 1T-TaS2",
+      "employer": "Middle School Science Teacher, Star of the North Academy"
     },
     {
       "name": "Jialiang Chen",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2023,
-      "note": "Co-advised with Prof. C. Leighton · M&M Student Scholar Award"
+      "thesis": "Ultrafast Polar Vortex Dynamics on PTO/STO Superlattices: Instrument and Method Development for High-Resolution UEM",
+      "employer": "Senior Product Engineer, Analog Devices"
     },
     {
       "name": "Wyatt A. Curtis",
-      "role": "Ph.D., Materials Science and Engineering",
+      "role": "Ph.D., Chemical Engineering",
       "year": 2022,
-      "note": "NSF Graduate Research Fellow"
+      "thesis": "Towards the Ultimate Spatiotemporal Resolutions in Low Repetition Rate, Laser Based Ultrafast Electron Microscopy: Theoretical and Experimental",
+      "employer": "Postdoctoral Associate, École Polytechnique Fédérale de Lausanne (EPFL)"
     },
     {
-      "name": "Yichao Zhang",
-      "role": "Ph.D., Materials Science and Engineering",
-      "year": 2021,
-      "note": "Phi Kappa Phi Dissertation Fellow · Louise T. Dosdall Fellow"
-    },
-    {
-      "name": "Elisah J. VandenBussche",
-      "role": "Ph.D., Materials Science and Engineering",
-      "year": 2021,
-      "note": "NSF Graduate Research Fellow"
+      "name": "Morgan Yount",
+      "role": "M.S., Materials Science and Engineering",
+      "year": 2022,
+      "thesis": null,
+      "employer": null
     },
     {
       "name": "Daniel X. Du",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2021,
-      "note": "Kinematical & Dynamical Phonon-Imaging Simulations · M&M Student Scholar Award"
+      "thesis": "Quantification of Coherent Acoustic Phonon Dynamics with Ultrafast Electron Scattering",
+      "employer": "Postdoctoral Associate, Columbia University"
+    },
+    {
+      "name": "Elisah J. VandenBussche",
+      "role": "Ph.D., Chemical Engineering",
+      "year": 2021,
+      "thesis": "The Use of Pulsed Electron Beams to Extend TEM Capabilities",
+      "employer": "Energy Engineer, U.S. Department of Energy (Office of Policy)"
+    },
+    {
+      "name": "Yichao Zhang",
+      "role": "Ph.D., Materials Science and Engineering",
+      "year": 2021,
+      "thesis": "Nanoscale Coherent Acoustic-Phonon Dynamics in Molybdenum Disulfide with Ultrafast Electron Microscopy",
+      "employer": "Assistant Professor, Department of Materials Science & Engineering, University of Maryland"
     },
     {
       "name": "Ryan A. Gnabasik",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2021,
-      "note": "Ultrafast Phonon & Precursor Dynamics in Pnictides and Nanorods"
+      "thesis": "Real-Space Imaging of Picosecond Structural Dynamics in Metals with Ultrafast Transmission Electron Microscopy",
+      "employer": "Research Scientist, Euclid Techlabs"
     },
     {
       "name": "Spencer A. Reisbick",
       "role": "Ph.D., Chemical Physics",
       "year": 2020,
-      "note": "Charge-Density-Wave & Coherent Phonon Dynamics · M&M Student Scholar Award"
+      "thesis": "Defect-Mediated Structural Dynamics in 1T-TaS2 Using Ultrafast Electron Microscopy",
+      "employer": "Research Associate, Brookhaven National Laboratory"
     },
     {
       "name": "Thomas E. Gage",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2018,
-      "note": "Co-advised with Prof. B. J. H. Stadler"
+      "thesis": "Probing the Crystallization Process and Morphology of Thin Films of Yttrium Iron Garnet on Non-Garnet Substrates with In Situ TEM Methods",
+      "employer": "Assistant Scientist, Center for Nanoscale Materials, Argonne National Laboratory"
     },
     {
       "name": "Dayne A. Plemmons",
-      "role": "Ph.D., Materials Science and Engineering",
+      "role": "Ph.D., Chemical Engineering",
       "year": 2017,
-      "note": "Photoelectron Packet Physics & PINEM Chromatic Aberrations"
+      "thesis": "Nanoscale Energy Transport Investigated with Ultrafast Electron Microscopy",
+      "employer": "Research Engineer, U.S. Army Research Laboratory"
     },
     {
       "name": "Daniel R. Cremons",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
-      "note": "Defect-Modulated Hypersonic Coherent Phonon Imaging"
+      "thesis": "Investigating Phonon Behavior in Heterogeneous Nanoscale Systems with Ultrafast Electron Microscopy",
+      "employer": "Remote Sensing Scientist, NASA Goddard Space Flight Center"
     },
     {
-      "name": "Alyssa J. McKenna",
+      "name": "Alyssa J. Fielitz (McKenna)",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
-      "note": "NSF Graduate Research Fellow"
+      "thesis": "Photo-induced Structural Dynamics of Molybdenum Disulfide",
+      "employer": "Associate Research Scientist, Dow Chemical"
     },
     {
       "name": "Karl B. Schliep",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2017,
-      "note": "Co-advised with Prof. J.-P. Wang · Picosecond Fresnel TEM"
+      "thesis": "The Investigation of New Magnetic Materials and Their Phenomena using Ultrafast Fresnel Transmission Electron Microscopy",
+      "employer": "Managing Consultant Data Scientist, Berkeley Research Group"
+    },
+    {
+      "name": "Jeffrey K. Eliason",
+      "role": "Postdoctoral Associate",
+      "year": "2015–2016",
+      "thesis": null,
+      "employer": "Senior Research Engineer, 3M"
+    },
+    {
+      "name": "David T. Valley",
+      "role": "Postdoctoral Associate",
+      "year": "2014–2016",
+      "thesis": null,
+      "employer": "Staff Scientist, Physical Electronics"
     },
     {
       "name": "Pranav K. Suri",
       "role": "Ph.D., Materials Science and Engineering",
       "year": 2016,
-      "note": "Dynamical Electron Scattering & Thermionic UEM Operating Modes"
+      "thesis": "Static and Dynamic Electron Microscopy Investigations at the Atomic and Ultrafast Scales",
+      "employer": "Senior Process R&D Engineer, Micron Technology"
+    },
+    {
+      "name": "Kyle C. Snow",
+      "role": "M.S., Chemical Engineering",
+      "year": 2016,
+      "thesis": null,
+      "employer": "Data Scientist, Citrine Informatics"
+    },
+    {
+      "name": "Jessica H. Kissel",
+      "role": "M.S., Materials Science and Engineering",
+      "year": 2015,
+      "thesis": null,
+      "employer": "Analysis and Testing Scientist, International Paper"
     }
   ]
 }
