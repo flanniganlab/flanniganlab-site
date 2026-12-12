@@ -1,0 +1,43 @@
+# Strictly excluded raw source / legacy materials (never push publicly)
+raw_input/
+Old Website Files/
+
+# Credentials, 2FA recovery codes & secrets (never push publicly)
+github-recovery-codes.txt
+*recovery-codes*
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Windows / macOS / Linux OS temporary & metadata files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*~
+
+# Office & editor temporary files
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+.vscode/
+.idea/

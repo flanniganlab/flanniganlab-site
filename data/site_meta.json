@@ -1,0 +1,77 @@
+{
+  "site_title": "Flannigan Lab | Ultrafast Electron Microscopy | University of Minnesota",
+  "site_url": "https://www.flanniganlab.org",
+  "meta_description": "Official website of the Flannigan Lab (Prof. David J. Flannigan) in the Department of Chemical Engineering and Materials Science at the University of Minnesota. Advancing 4D ultrafast electron microscopy (UEM) to image nonequilibrium atomic-to-nanoscale dynamics in quantum and energy materials.",
+  "group_name": "Flannigan Lab",
+  "affiliation_line": "Department of Chemical Engineering and Materials Science | University of Minnesota",
+  "secondary_affiliations": [
+    "Graduate Faculty in Chemical Physics"
+  ],
+  "hero": {
+    "eyebrow": "Department of Chemical Engineering and Materials Science | University of Minnesota",
+    "title": "Unraveling Ultrafast Responses in Electronic, Energy, and Quantum Materials",
+    "subtitle": null,
+    "covers": [
+      {
+        "image": "assets/img/publications/chemphyschem-cover-2025.jpg",
+        "image_alt": "Front cover of ChemPhysChem (Issue 5/2025) featuring a 3D cutaway of an ultrafast electron microscope cathode and Wehnelt assembly emitting purple femtosecond photoelectron packets."
+      },
+      {
+        "image": "assets/img/publications/jpcl-cover-2021.jpg",
+        "image_alt": "Front cover of The Journal of Physical Chemistry Letters (July 15, 2021) showing an undulating charge-density-wave potential landscape above a photoexcited atomic lattice."
+      },
+      {
+        "image": "assets/img/publications/jpca-cover-2020.jpg",
+        "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) illustrating femtosecond pump-probe electron imaging of acoustic waves across a stepped crystal."
+      }
+    ]
+  },
+  "overview": {
+    "heading": "About the Laboratory",
+    "lead": null,
+    "paragraphs": [
+      "The Flannigan Lab combines transmission electron microscopy with femtosecond laser systems (4D UEM) to directly image and diffract nonequilibrium atomic-to-nanoscale dynamics in space and time. By correlating local defect and interfacial structure with ultrafast lattice, charge, and phase responses, we investigate fundamental processes across perovskite oxides, 2D van der Waals crystals, wide-bandgap semiconductors, strongly correlated materials, and beam-sensitive matter. Alongside materials discovery, we advance pulsed-electron beam physics and build modern computational, Python-driven, and AI-enabled UEM frameworks for quantitative ultrafast imaging."
+    ]
+  },
+  "links": {
+    "google_scholar_url": "https://scholar.google.com/citations?user=AOSZydUAAAAJ&hl=en",
+    "orcid_url": "https://orcid.org/0000-0002-1829-1868",
+    "github_url": null
+  },
+  "contact": {
+    "pi_name": "Prof. David J. Flannigan",
+    "department": "Department of Chemical Engineering and Materials Science",
+    "institution": "University of Minnesota",
+    "office_lines": [
+      "Amundson Hall, Room 401",
+      "421 Washington Avenue SE, MC-0531A",
+      "Minneapolis, MN 55455, USA"
+    ],
+    "email": "flan0076@umn.edu",
+    "phone": "612-625-1313",
+    "phone_label": "Department Main Office"
+  },
+  "prospective_students": {
+    "heading": "Join the Lab",
+    "intro": "The Flannigan Lab is actively recruiting motivated Ph.D. students and postdoctoral scholars excited by ultrafast science, electron microscopy, condensed-matter physics, physical chemistry, and data-driven materials characterization.",
+    "tracks": [
+      {
+        "role": "Current Openings — Prospective Ph.D. Students",
+        "instructions": "We have active openings for incoming graduate students. Prospective Ph.D. students should apply directly through the University of Minnesota graduate admissions process in Materials Science and Engineering, Chemical Engineering (Department of Chemical Engineering and Materials Science, CEMS), or the Chemical Physics graduate program, and mention interest in the Flannigan Lab in their application statement. Admitted UMN graduate students are encouraged to email Prof. Flannigan (flan0076@umn.edu) to schedule a meeting and lab tour."
+      },
+      {
+        "role": "Current Openings — Postdoctoral Scholars",
+        "instructions": "We welcome inquiries from postdoctoral candidates with strong experimental or computational backgrounds in transmission electron microscopy, ultrafast laser spectroscopy, condensed-matter/quantum materials, or AI/machine-learning methods for scientific imaging. Please email Prof. Flannigan at flan0076@umn.edu with a brief cover note describing your research interests, a full CV, and contact information for three references."
+      },
+      {
+        "role": "UMN Undergraduate Researchers",
+        "instructions": "Current University of Minnesota undergraduates interested in academic-year research, UROP projects, or summer nanomaterials research should email Prof. Flannigan (flan0076@umn.edu) with an unofficial transcript, resume/CV, and a short paragraph describing your scientific interests."
+      }
+    ]
+  },
+  "footer": {
+    "copyright_holder": "Flannigan Lab",
+    "copyright_year": "2026",
+    "disclaimer": "This is an independently hosted faculty research group website. Its contents are the sole responsibility of the Flannigan Lab and do not constitute official University of Minnesota statements or endorsements."
+  }
+}

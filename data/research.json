@@ -1,0 +1,99 @@
+{
+  "heading": "Research Thrusts",
+  "intro": "Our research program integrates four synergistic thrusts spanning nonequilibrium materials physics, defect-engineered energy transport, pulsed-electron optical physics, and AI-enabled ultrafast instrumentation.",
+  "thrusts": [
+    {
+      "title": "Defect-Modulated Coherent Phonons & Nanoscale Strain Waves",
+      "summary": "Atomic-scale topological discontinuities such as crystal surface steps, grain boundaries, interfaces, and patterned substrates strongly perturb local interatomic potentials. Using 4D UEM real-space imaging and high-resolution time-domain phonon spectroscopy, we map how individual nanoscale defects nucleate, soften, dephase, and guide gigahertz-to-terahertz coherent acoustic phonons and anisotropic Lamb/strain waves across 2D van der Waals crystals and wide-bandgap semiconductors.",
+      "keywords": [
+        "Coherent Acoustic Phonons",
+        "2D van der Waals Crystals",
+        "Wide-Bandgap Semiconductors",
+        "Surface Steps & Interfaces"
+      ],
+      "image": "assets/img/research/thrust-phonon-steps.jpg",
+      "image_alt": "4D ultrafast electron microscopy schematic, bright-field micrograph of a stepped 43-layer and 59-layer MoS2 crystal flake, and space-time contour plots showing distinct 61.0 GHz and 44.3 GHz interlayer phonon oscillations."
+    },
+    {
+      "title": "Ultrafast Phase Transformations in Quantum & Correlated Materials",
+      "summary": "Strongly correlated and ferroic materials exhibit intertwined charge, lattice, orbital, and spin degrees of freedom that generate sensitive nanoscale phase domains. By combining correlative ultrafast bright-/dark-field imaging with ultrafast selected-area and convergent-beam electron diffraction, we track photoinduced charge-density-wave (CDW) transitions, polar vortex memory in perovskite oxides, and structural precursor dynamics at the single-defect scale.",
+      "keywords": [
+        "Strongly Correlated Materials",
+        "Perovskite Oxides",
+        "Charge-Density Waves (1T-TaS2)",
+        "Correlative UEM & Diffraction"
+      ],
+      "image": "assets/img/research/thrust-cdw-quantum.jpg",
+      "image_alt": "Diagram and experimental data of correlative 4D UEM real-space imaging and reciprocal-space electron diffraction capturing photoinduced nearly-commensurate to incommensurate charge-density-wave dynamics in 1T-TaS2."
+    },
+    {
+      "title": "Pulsed-Electron Beam Physics, Photoemission & Low-Dose TEM",
+      "summary": "Pushing electron microscopy toward simultaneous atomic-scale spatial and femtosecond temporal resolutions requires fundamental command of photoelectron generation and propagation. We investigate on- and off-axis photocathode/Wehnelt photoemission geometries, space-charge and single-electron packet dispersion, low-repetition-rate stroboscopic operation, and timed pulsed-beam strategies for mitigating radiation damage in beam-sensitive soft matter and hybrid perovskites.",
+      "keywords": [
+        "Photocathode & Wehnelt Physics",
+        "Single-Electron Packets",
+        "Radiation-Damage Mitigation",
+        "Low-Repetition-Rate UEM"
+      ],
+      "image": "assets/img/research/thrust-photoemission-physics.jpg",
+      "image_alt": "Three-dimensional cutaway illustration of an ultrafast electron microscope gun assembly showing Wehnelt aperture geometry and purple femtosecond photoelectron packets accelerating along the optic axis."
+    },
+    {
+      "title": "Quantitative Metrology & AI-Enabled 4D UEM",
+      "summary": "Capturing subtle picometer-scale dynamics across millions of pump–probe cycles demands rigorous in situ calibration and intelligent data acquisition. We develop quantitative in situ laser pump-beam metrology, Python-based optical-flow and space–time contour analysis pipelines, kinematical/dynamical scattering simulations, and foundational AI-enabled frameworks for autonomous ultrafast electron microscopy.",
+      "keywords": [
+        "AI-Enabled UEM",
+        "In Situ Laser Metrology",
+        "Python Computational Pipelines",
+        "Space–Time Contour Analysis"
+      ],
+      "image": "assets/img/research/thrust-optical-flow-metrology.jpg",
+      "image_alt": "Six-panel quantitative 4D UEM analysis combining overlaid diffraction vectors, directional phonon speed polar fit at 4.6 nm/ps, space-time contour wavefronts, 24 GHz Fourier spectra, and 2D optical-flow velocity heatmaps."
+    }
+  ],
+  "instrumentation": {
+    "heading": "Instrumentation & Experimental Capabilities",
+    "intro": "The Flannigan Lab houses a custom-configured four-dimensional ultrafast transmission electron microscopy facility engineered for multimodal real-space and reciprocal-space pump–probe experiments.",
+    "capabilities": [
+      {
+        "category": "4D Electron Optics Column",
+        "title": "200 kV Ultrafast Transmission Electron Microscope",
+        "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond laser-driven photoemission operation with tailored truncated and graphite-encircled LaB6 cathodes and custom Wehnelt apertures.",
+        "specs": [
+          "Bright- & dark-field ultrafast real-space imaging",
+          "Ultrafast selected-area & convergent-beam diffraction (U-SAED / U-CBED)",
+          "Picosecond Fresnel / Lorentz magnetic imaging",
+          "Timed single-electron packet & low-dose pulsed-beam operation"
+        ],
+        "image": null,
+        "image_alt": null
+      },
+      {
+        "category": "Ultrafast Optical Excitation",
+        "title": "Femtosecond Pump–Probe Laser & Harmonics System",
+        "description": "High-energy Yb:KGW regenerative femtosecond laser system (Light Conversion PHAROS & HIRO harmonics) synchronized with precision motorized optical delay lines for stroboscopic excitation from single-kilohertz to megahertz repetition rates.",
+        "specs": [
+          "1030 nm fundamental (~300 fs FWHM pulse duration)",
+          "2nd (515 nm), 3rd, and 4th harmonic (258 nm / 4.8 eV UV) generation",
+          "Tunable kHz-to-MHz repetition rates for complete thermal dissipation",
+          "Precision motorized delay stage & in situ CCD beam-profile metrology"
+        ],
+        "image": null,
+        "image_alt": null
+      },
+      {
+        "category": "Detection & Computational Workflows",
+        "title": "High-Sensitivity CMOS Detection & Python Analysis",
+        "description": "High-dynamic-range electron detection integrated with custom Python acquisition, registration, and modeling pipelines for randomized stroboscopic delay scanning, sub-pixel drift correction, and finite-element deformation analysis.",
+        "specs": [
+          "16-bit Gatan OneView CMOS & Gatan Orius CCD cameras",
+          "Python-driven stage-detector synchronization & automated workflows",
+          "Randomized pump–probe time-step protocols to monitor specimen integrity",
+          "Automated drift registration, STCP phonon mapping & optical-flow tracking"
+        ],
+        "image": null,
+        "image_alt": null
+      }
+    ]
+  }
+}

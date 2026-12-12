@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link rel="canonical" href="{{SITE_URL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{SITE_TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <a class="brand-link" href="#top">
+          <span class="brand-name">{{GROUP_NAME}}</span>
+          <span class="brand-affiliation">{{AFFILIATION_SHORT}}</span>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-list"
+        >
+          <span class="nav-toggle-label">Menu</span>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#instrumentation">Instrumentation</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">{{HERO_EYEBROW}}</p>
+          <h1 id="hero-heading">{{HERO_TITLE}}</h1>
+          {{HERO_SUBTITLE_HTML}}
+          <div class="hero-actions">
+            {{HERO_ACTIONS_HTML}}
+          </div>
+        </div>
+        <div class="hero-covers" aria-label="Selected journal cover artwork">
+          {{HERO_COVERS_HTML}}
+        </div>
+        {{HERO_FEATURED_VIDEO_HTML}}
+      </div>
+    </section>
+
+    <section class="section section-overview" aria-labelledby="overview-heading">
+      <div class="container overview-block">
+        <h2 id="overview-heading">{{OVERVIEW_HEADING}}</h2>
+        <div class="overview-body">
+          {{OVERVIEW_LEAD_HTML}}
+          {{OVERVIEW_PARAGRAPHS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-publications" id="publications" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="section-kicker">Selected Literature</p>
+            <h2 id="publications-heading">{{PUBLICATIONS_HEADING}}</h2>
+            <p class="section-intro">{{PUBLICATIONS_INTRO}}</p>
+          </div>
+          <div class="publications-header-links">
+            {{PUBLICATIONS_HEADER_LINKS_HTML}}
+          </div>
+        </div>
+        <div class="publications-list">
+          {{PUBLICATIONS_GRID_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-research" id="research" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Core Directions</p>
+          <h2 id="research-heading">{{RESEARCH_HEADING}}</h2>
+          <p class="section-intro">{{RESEARCH_INTRO}}</p>
+        </div>
+        <div class="thrust-grid">
+          {{RESEARCH_THRUSTS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-instrumentation" id="instrumentation" aria-labelledby="instrumentation-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Experimental Platform</p>
+          <h2 id="instrumentation-heading">{{INSTRUMENTATION_HEADING}}</h2>
+          <p class="section-intro">{{INSTRUMENTATION_INTRO}}</p>
+        </div>
+        <div class="instrumentation-grid">
+          {{INSTRUMENTATION_ITEMS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-team" id="team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">People</p>
+          <h2 id="team-heading">{{TEAM_HEADING}}</h2>
+        </div>
+
+        <div class="team-subsection">
+          <h3 class="subsection-title">Principal Investigator</h3>
+          {{TEAM_PI_HTML}}
+        </div>
+
+        <div class="team-subsection">
+          <h3 class="subsection-title">Current Researchers</h3>
+          <div class="team-current-grid">
+            {{TEAM_CURRENT_HTML}}
+          </div>
+        </div>
+
+        <div class="team-subsection alumni-block">
+          <div class="alumni-header">
+            <h3 class="subsection-title">Group Alumni</h3>
+            <button
+              type="button"
+              class="btn btn-secondary alumni-toggle"
+              id="alumni-toggle"
+              aria-expanded="false"
+              aria-controls="alumni-panel"
+            >
+              <span class="alumni-toggle-text" data-show-label="View Alumni Roster" data-hide-label="Hide Alumni Roster">View Alumni Roster</span>
+              <span class="alumni-toggle-chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="alumni-panel" id="alumni-panel">
+            <ul class="alumni-grid">
+              {{TEAM_ALUMNI_HTML}}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-join" id="join" aria-labelledby="join-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Opportunities &amp; Contact</p>
+          <h2 id="join-heading">{{JOIN_HEADING}}</h2>
+          <p class="section-intro">{{JOIN_INTRO}}</p>
+        </div>
+
+        <div class="join-layout">
+          <div class="join-tracks">
+            {{JOIN_TRACKS_HTML}}
+          </div>
+          <aside class="contact-card" aria-labelledby="contact-heading">
+            {{CONTACT_CARD_HTML}}
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-primary">
+        <p class="footer-group">{{FOOTER_GROUP_NAME}}</p>
+        <p class="footer-affiliation">{{FOOTER_AFFILIATION}}</p>
+        {{FOOTER_SECONDARY_AFFILIATIONS}}
+      </div>
+      <div class="footer-links">
+        {{FOOTER_LINKS_HTML}}
+      </div>
+      <div class="footer-legal">
+        <p class="footer-disclaimer">{{FOOTER_DISCLAIMER}}</p>
+        <p class="footer-copyright">&copy; {{COPYRIGHT_YEAR}} {{COPYRIGHT_HOLDER}}. Hosted at <a href="{{SITE_URL}}">www.flanniganlab.org</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "heading": "Featured Publications",
+  "intro": "Representative peer-reviewed articles and invited primers illustrating our advances in 4D ultrafast electron microscopy, defect-seeded phonon physics, and nonequilibrium quantum materials.",
+  "papers": [
+    {
+      "id": "lagrange-2025-nrmp",
+      "featured": true,
+      "highlight_badge": "Invited Primer",
+      "title": "Laser-Driven Ultrafast Transmission Electron Microscopy",
+      "authors": "T. LaGrange, P. Cattaneo, B. Barwick, D. J. Flannigan, J. Weissenrieder, and F. Carbone",
+      "journal": "Nature Reviews Methods Primers",
+      "year": 2025,
+      "citation_detail": "5, 61",
+      "doi_url": "https://doi.org/10.1038/s43586-025-00431-w",
+      "takeaway": "Comprehensive methodological primer detailing thermionic and field-emission ultrafast TEM architectures, stroboscopic imaging, ultrafast electron diffraction, PINEM, and momentum-resolved ultrafast EELS across the 8D spatiotemporal-energy hypercube.",
+      "image": "assets/img/publications/nrmp-2025-utem-schematic.jpg",
+      "image_alt": "Multi-panel schematic from Nature Reviews Methods Primers comparing thermionic stroboscopic ultrafast TEM and field-emission photogun columns alongside an energy-momentum dispersion map of collective excitations in solids."
+    },
+    {
+      "id": "willis-2025-chemphyschem",
+      "featured": true,
+      "highlight_badge": "Front Cover",
+      "title": "Influence of Photoemission Geometry on Timing and Efficiency in 4D Ultrafast Electron Microscopy",
+      "authors": "S. A. Willis and D. J. Flannigan",
+      "journal": "ChemPhysChem",
+      "year": 2025,
+      "citation_detail": "26 (5), e202401032",
+      "doi_url": "https://doi.org/10.1002/cphc.202401032",
+      "takeaway": "Quantifies how photocathode and Wehnelt electrode emission geometries govern photoelectron packet timing, collection efficiency, and beam stability, establishing practical operating principles for high-throughput stroboscopic 4D UEM.",
+      "image": "assets/img/publications/chemphyschem-cover-2025.jpg",
+      "image_alt": "Front cover of ChemPhysChem issue 5/2025 depicting a cutaway 3D rendering of an ultrafast electron microscope cathode and Wehnelt assembly emitting purple femtosecond photoelectron pulses."
+    },
+    {
+      "id": "zhang-2021-nanolett",
+      "featured": true,
+      "highlight_badge": null,
+      "title": "Imaging Nanometer Phonon Softening at Crystal Surface Steps with 4D Ultrafast Electron Microscopy",
+      "authors": "Y. Zhang and D. J. Flannigan",
+      "journal": "Nano Letters",
+      "year": 2021,
+      "citation_detail": "21 (17), 7332–7338",
+      "doi_url": "https://doi.org/10.1021/acs.nanolett.1c02524",
+      "takeaway": "Directly resolves nanometer-scale vibrational frequency softening and exponential stiffness recovery extending tens to hundreds of nanometers from individual atomic-layer surface steps in 2H-MoS2, explained via anisotropic interlayer expansion and basal-plane bending.",
+      "image": "assets/img/publications/nanolett-2021-step-softening.jpg",
+      "image_alt": "4D UEM micrograph of a crystal step edge in 2H-MoS2 paired with plots of gigahertz phonon frequency versus nanometer distance showing localized vibrational softening at the step discontinuity."
+    },
+    {
+      "id": "reisbick-2021-jpclett",
+      "featured": true,
+      "highlight_badge": "Front Cover",
+      "title": "Coherent Phonon Disruption and Lock-In during a Photoinduced Charge-Density-Wave Phase Transition",
+      "authors": "S. A. Reisbick, Y. Zhang, J. Chen, P. E. Engen, and D. J. Flannigan",
+      "journal": "The Journal of Physical Chemistry Letters",
+      "year": 2021,
+      "citation_detail": "12 (27), 6439–6447",
+      "doi_url": "https://doi.org/10.1021/acs.jpclett.1c01673",
+      "takeaway": "Correlative 4D UEM imaging and ultrafast electron diffraction reveal how early incommensurate CDW domain growth in 1T-TaS2 disrupts coherent acoustic phonons before locking into high-velocity, defect-seeded hybridized wave trains.",
+      "image": "assets/img/publications/jpcl-cover-2021.jpg",
+      "image_alt": "Front cover of The Journal of Physical Chemistry Letters (July 15, 2021) illustrating an undulating yellow-green charge-density-wave potential surface above an optically excited atomic crystal lattice."
+    },
+    {
+      "id": "reisbick-2020-jpca",
+      "featured": true,
+      "highlight_badge": "Front Cover",
+      "title": "Influence of Discrete Defects on Observed Acoustic-Phonon Dynamics in Layered Materials Probed with Ultrafast Electron Microscopy",
+      "authors": "S. A. Reisbick, Y. Zhang, and D. J. Flannigan",
+      "journal": "The Journal of Physical Chemistry A",
+      "year": 2020,
+      "citation_detail": "124 (29), 1877–1884",
+      "doi_url": "https://doi.org/10.1021/acs.jpca.9b12026",
+      "takeaway": "Demonstrates how discrete nanoscale structural defects in layered van der Waals crystals govern local nucleation, reflection, and interference of photoexcited coherent acoustic-phonon wave trains imaged on picosecond timescales.",
+      "image": "assets/img/publications/jpca-cover-2020.jpg",
+      "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) showing a red femtosecond pump pulse and green photoelectron packet probing acoustic ripples on a stepped crystal above a picosecond filmstrip."
+    }
+  ]
+}
