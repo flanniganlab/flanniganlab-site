@@ -10,7 +10,12 @@
     "photo_alt": "Studio portrait of Prof. David J. Flannigan",
     "education": [
       "Senior Postdoctoral Scholar & Postdoctoral Scholar, California Institute of Technology (A. H. Zewail), 2007–2012",
-      "Ph.D. in Chemistry, University of Illinois at Urbana-Champaign (K. S. Suslick), 2006",
+      {
+        "text": "Ph.D. in Chemistry, University of Illinois at Urbana-Champaign (K. S. Suslick), 2006",
+        "thesis": "Physical Conditions and Chemical Processes During Single-Bubble Sonoluminescence",
+        "thesis_url": "https://www.ideals.illinois.edu/items/85527",
+        "thesis_note": "T. S. Piper Award"
+      },
       "B.S. in Chemistry (Distinction; Math Minor), University of Minnesota–Twin Cities (W. L. Gladfelter), 2001"
     ],
     "honors": [

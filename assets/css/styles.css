@@ -969,7 +969,27 @@ main:focus {
 }
 
 .pi-detail-list li + li {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
+}
+
+.pi-thesis {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.pi-thesis a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(15, 76, 129, 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.pi-thesis a:hover {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
 }
 
 .pi-links {

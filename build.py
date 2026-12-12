@@ -700,7 +700,36 @@ def render_team(team: dict, scholar_url) -> dict:
     edu_list = require_list(pi, "education", "team.pi")
     honors_list = require_list(pi, "honors", "team.pi")
 
-    edu_items = "".join(f"<li>{esc(str(e).strip())}</li>" for e in edu_list if str(e).strip())
+    edu_parts = []
+    for idx, entry in enumerate(edu_list):
+        ectx = f"team.pi.education[{idx}]"
+        if isinstance(entry, str):
+            if entry.strip():
+                edu_parts.append(f"<li>{esc(entry.strip())}</li>")
+        elif isinstance(entry, dict):
+            line_text = require_non_empty_str(entry, "text", ectx)
+            thesis_val = entry.get("thesis")
+            thesis_url_val = entry.get("thesis_url")
+            thesis_note_val = entry.get("thesis_note")
+            pi_thesis_html = ""
+            if isinstance(thesis_val, str) and thesis_val.strip():
+                t_inner = f'<em>&ldquo;{esc_rich(thesis_val.strip(), ectx)}&rdquo;</em>'
+                if thesis_url_val is not None and str(thesis_url_val).strip() != "":
+                    clean_pi_turl = validate_url(str(thesis_url_val), f"{ectx}.thesis_url")
+                    t_inner = (
+                        f'<a href="{esc(clean_pi_turl)}" target="_blank" rel="noopener noreferrer">'
+                        f"{t_inner}</a>"
+                    )
+                note_suffix = (
+                    f" ({esc(thesis_note_val.strip())})"
+                    if isinstance(thesis_note_val, str) and thesis_note_val.strip()
+                    else ""
+                )
+                pi_thesis_html = f'<span class="pi-thesis">Thesis: {t_inner}{note_suffix}</span>'
+            edu_parts.append(f"<li>{esc(line_text)}{pi_thesis_html}</li>")
+        else:
+            raise BuildValidationError(f"{ectx} must be a string or object.")
+    edu_items = "".join(edu_parts)
     honors_items = "".join(f"<li>{esc(str(h).strip())}</li>" for h in honors_list if str(h).strip())
 
     pi_buttons = [f'<a class="btn btn-secondary" href="mailto:{esc(pi_email)}">Email {esc(pi_email)}</a>']
