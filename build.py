@@ -423,7 +423,7 @@ def render_site_meta(meta: dict) -> dict:
         "OVERVIEW_HEADING": esc(overview_heading),
         "OVERVIEW_LEAD_HTML": overview_lead_html,
         "OVERVIEW_PARAGRAPHS_HTML": overview_paras_html,
-        "PUBLICATIONS_HEADER_LINKS_HTML": "\n            ".join(pub_header_btns),
+        "_PUB_HEADER_BTNS_HTML": "\n            ".join(pub_header_btns),
         "JOIN_HEADING": esc(join_heading),
         "JOIN_INTRO": esc(join_intro),
         "JOIN_TRACKS_HTML": "\n            ".join(tracks_parts),
@@ -530,9 +530,127 @@ def render_research(research: dict) -> dict:
     }
 
 
-def render_publications(pub_data: dict) -> dict:
+def render_paper_card(paper: dict, ctx: str, seen_ids: set, require_featured_flag: bool) -> str:
+    if not isinstance(paper, dict):
+        raise BuildValidationError(f"{ctx} must be an object.")
+
+    pid = require_non_empty_str(paper, "id", ctx)
+    if pid in seen_ids:
+        raise BuildValidationError(f"{ctx}: duplicate publication id '{pid}'.")
+    seen_ids.add(pid)
+
+    if require_featured_flag:
+        if "featured" not in paper or not isinstance(paper["featured"], bool):
+            raise BuildValidationError(f"{ctx}: 'featured' must be a boolean.")
+        include_card = paper["featured"]
+    else:
+        featured_val = paper.get("featured", True)
+        if not isinstance(featured_val, bool):
+            raise BuildValidationError(f"{ctx}: optional 'featured' must be a boolean.")
+        include_card = featured_val
+
+    title = require_non_empty_str(paper, "title", ctx)
+    authors = require_non_empty_str(paper, "authors", ctx)
+    journal = require_non_empty_str(paper, "journal", ctx)
+    year = paper.get("year")
+    if not isinstance(year, int) or year < 1990 or year > 2100:
+        raise BuildValidationError(f"{ctx}: 'year' must be a 4-digit integer.")
+    citation_detail = require_non_empty_str(paper, "citation_detail", ctx)
+    doi_url = validate_url(require_non_empty_str(paper, "doi_url", ctx), f"{ctx}.doi_url")
+    takeaway = require_non_empty_str(paper, "takeaway", ctx)
+    pub_figure_html = render_media_figure(paper, "pub-figure", ctx, required=True, lazy_img=True)
+
+    badge_text = paper.get("highlight_badge")
+    badge_html = ""
+    if isinstance(badge_text, str) and badge_text.strip():
+        badge_html = f'<span class="pub-badge">{esc(badge_text.strip())}</span>'
+
+    raw_link_label = paper.get("link_label")
+    if isinstance(raw_link_label, str) and raw_link_label.strip():
+        link_label = raw_link_label.strip()
+    elif "arxiv.org" in doi_url.lower():
+        link_label = "Read Pre-Print (arXiv)"
+    else:
+        link_label = "Read Publication (DOI)"
+
+    if not include_card:
+        return ""
+
+    return (
+        f'<article class="pub-card" id="pub-{esc(pid)}">'
+        f"{pub_figure_html}"
+        f'<div class="pub-content">'
+        f'<div class="pub-meta-top">'
+        f'<span class="pub-journal">{esc(journal)}</span>'
+        f'<span class="pub-year">{year}</span>'
+        f"{badge_html}"
+        f"</div>"
+        f'<h3><a href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">{esc_rich(title, ctx)}</a></h3>'
+        f'<p class="pub-authors">{esc(authors)}</p>'
+        f'<p class="pub-citation">{esc(journal)} <strong>{year}</strong>, {esc_rich(citation_detail, ctx)}</p>'
+        f'<p class="pub-takeaway">{esc_rich(takeaway, ctx)}</p>'
+        f'<div class="pub-links">'
+        f'<a class="pub-doi-link" href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">'
+        f'{esc(link_label)}<span aria-hidden="true"> &rarr;</span></a>'
+        f"</div>"
+        f"</div>"
+        f"</article>"
+    )
+
+
+def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
     if not isinstance(pub_data, dict):
         raise BuildValidationError("data/publications.json root must be a JSON object.")
+
+    seen_ids = set()
+    header_links_block = (
+        f'<div class="publications-header-links">\n            {pub_header_btns_html}\n          </div>'
+        if pub_header_btns_html.strip()
+        else ""
+    )
+
+    recent_cards = []
+    if "recent_papers" in pub_data and pub_data["recent_papers"] is not None:
+        recent_items = require_list(pub_data, "recent_papers", "publications", allow_empty=True)
+        for idx, paper in enumerate(recent_items):
+            card_html = render_paper_card(
+                paper, f"publications.recent_papers[{idx}]", seen_ids, require_featured_flag=False
+            )
+            if card_html:
+                recent_cards.append(card_html)
+
+    recent_section_html = ""
+    if recent_cards:
+        recent_heading = str(pub_data.get("recent_heading") or "Recent Publications and Pre-Prints").strip()
+        if not recent_heading:
+            recent_heading = "Recent Publications and Pre-Prints"
+        raw_recent_intro = pub_data.get("recent_intro")
+        recent_intro_html = ""
+        if raw_recent_intro is not None and str(raw_recent_intro).strip():
+            recent_intro_html = f'<p class="section-intro">{esc(str(raw_recent_intro).strip())}</p>'
+        recent_grid_html = "\n          ".join(recent_cards)
+        recent_section_html = (
+            '<div class="pub-subsection">\n'
+            '          <div class="section-header section-header-split">\n'
+            "            <div>\n"
+            '              <p class="section-kicker">Select Literature</p>\n'
+            f'              <h2 id="recent-publications-heading">{esc(recent_heading)}</h2>\n'
+            f"              {recent_intro_html}\n"
+            "            </div>\n"
+            f"            {header_links_block}\n"
+            "          </div>\n"
+            '          <div class="publications-list">\n'
+            f"          {recent_grid_html}\n"
+            "          </div>\n"
+            "        </div>"
+        )
+        featured_header_class = "section-header"
+        featured_kicker_html = ""
+        featured_header_links_html = ""
+    else:
+        featured_header_class = "section-header section-header-split"
+        featured_kicker_html = '<p class="section-kicker">Select Literature</p>'
+        featured_header_links_html = header_links_block
 
     heading = require_non_empty_str(pub_data, "heading", "publications")
     raw_intro = pub_data.get("intro")
@@ -541,64 +659,22 @@ def render_publications(pub_data: dict) -> dict:
         intro_html = f'<p class="section-intro">{esc(str(raw_intro).strip())}</p>'
     items = require_list(pub_data, "papers", "publications")
 
-    seen_ids = set()
     featured_cards = []
-
     for idx, paper in enumerate(items):
-        ctx = f"publications.papers[{idx}]"
-        if not isinstance(paper, dict):
-            raise BuildValidationError(f"{ctx} must be an object.")
-
-        pid = require_non_empty_str(paper, "id", ctx)
-        if pid in seen_ids:
-            raise BuildValidationError(f"{ctx}: duplicate publication id '{pid}'.")
-        seen_ids.add(pid)
-
-        if "featured" not in paper or not isinstance(paper["featured"], bool):
-            raise BuildValidationError(f"{ctx}: 'featured' must be a boolean.")
-
-        title = require_non_empty_str(paper, "title", ctx)
-        authors = require_non_empty_str(paper, "authors", ctx)
-        journal = require_non_empty_str(paper, "journal", ctx)
-        year = paper.get("year")
-        if not isinstance(year, int) or year < 1990 or year > 2100:
-            raise BuildValidationError(f"{ctx}: 'year' must be a 4-digit integer.")
-        citation_detail = require_non_empty_str(paper, "citation_detail", ctx)
-        doi_url = validate_url(require_non_empty_str(paper, "doi_url", ctx), f"{ctx}.doi_url")
-        takeaway = require_non_empty_str(paper, "takeaway", ctx)
-        pub_figure_html = render_media_figure(paper, "pub-figure", ctx, required=True, lazy_img=True)
-
-        badge_text = paper.get("highlight_badge")
-        badge_html = ""
-        if isinstance(badge_text, str) and badge_text.strip():
-            badge_html = f'<span class="pub-badge">{esc(badge_text.strip())}</span>'
-
-        if paper["featured"]:
-            featured_cards.append(
-                f'<article class="pub-card" id="pub-{esc(pid)}">'
-                f"{pub_figure_html}"
-                f'<div class="pub-content">'
-                f'<div class="pub-meta-top">'
-                f'<span class="pub-journal">{esc(journal)}</span>'
-                f'<span class="pub-year">{year}</span>'
-                f"{badge_html}"
-                f"</div>"
-                f'<h3><a href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">{esc_rich(title, ctx)}</a></h3>'
-                f'<p class="pub-authors">{esc(authors)}</p>'
-                f'<p class="pub-citation">{esc(journal)} <strong>{year}</strong>, {esc_rich(citation_detail, ctx)}</p>'
-                f'<p class="pub-takeaway">{esc_rich(takeaway, ctx)}</p>'
-                f'<div class="pub-links">'
-                f'<a class="pub-doi-link" href="{esc(doi_url)}" target="_blank" rel="noopener noreferrer">'
-                f'Read Publication (DOI)<span aria-hidden="true"> &rarr;</span></a>'
-                f"</div>"
-                f"</div>"
-                f"</article>"
-            )
+        card_html = render_paper_card(
+            paper, f"publications.papers[{idx}]", seen_ids, require_featured_flag=True
+        )
+        if card_html:
+            featured_cards.append(card_html)
 
     if len(featured_cards) == 0:
         raise BuildValidationError("publications.papers must include at least one featured=true paper.")
 
     return {
+        "RECENT_PUBLICATIONS_SECTION_HTML": recent_section_html,
+        "FEATURED_HEADER_CLASS": featured_header_class,
+        "FEATURED_KICKER_HTML": featured_kicker_html,
+        "FEATURED_HEADER_LINKS_HTML": featured_header_links_html,
         "PUBLICATIONS_HEADING": esc(heading),
         "PUBLICATIONS_INTRO_HTML": intro_html,
         "PUBLICATIONS_GRID_HTML": "\n          ".join(featured_cards),
@@ -750,9 +826,11 @@ def main() -> None:
         team = load_json("team.json")
 
         tokens = {}
-        tokens.update(render_site_meta(site_meta))
+        meta_tokens = render_site_meta(site_meta)
+        pub_header_btns_html = meta_tokens.pop("_PUB_HEADER_BTNS_HTML", "")
+        tokens.update(meta_tokens)
         tokens.update(render_research(research))
-        tokens.update(render_publications(publications))
+        tokens.update(render_publications(publications, pub_header_btns_html))
         scholar_url = site_meta.get("links", {}).get("google_scholar_url")
         tokens.update(render_team(team, scholar_url))
 

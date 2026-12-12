@@ -78,20 +78,21 @@
       </div>
     </section>
 
-    <section class="section section-publications" id="publications" aria-labelledby="publications-heading">
+    <section class="section section-publications" id="publications" aria-label="Select Literature">
       <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <p class="section-kicker">Select Literature</p>
-            <h2 id="publications-heading">{{PUBLICATIONS_HEADING}}</h2>
-            {{PUBLICATIONS_INTRO_HTML}}
+        {{RECENT_PUBLICATIONS_SECTION_HTML}}
+        <div class="pub-subsection">
+          <div class="{{FEATURED_HEADER_CLASS}}">
+            <div>
+              {{FEATURED_KICKER_HTML}}
+              <h2 id="publications-heading">{{PUBLICATIONS_HEADING}}</h2>
+              {{PUBLICATIONS_INTRO_HTML}}
+            </div>
+            {{FEATURED_HEADER_LINKS_HTML}}
           </div>
-          <div class="publications-header-links">
-            {{PUBLICATIONS_HEADER_LINKS_HTML}}
+          <div class="publications-list">
+            {{PUBLICATIONS_GRID_HTML}}
           </div>
-        </div>
-        <div class="publications-list">
-          {{PUBLICATIONS_GRID_HTML}}
         </div>
       </div>
     </section>

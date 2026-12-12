@@ -1,4 +1,22 @@
 {
+  "recent_heading": "Recent Publications and Pre-Prints",
+  "recent_intro": null,
+  "recent_papers": [
+    {
+      "id": "flannigan-2026-arxiv-uem-platform",
+      "highlight_badge": "Pre-Print",
+      "title": "Ultrafast Electron Microscopy: A Quantitative Platform for Nonequilibrium Materials Research",
+      "authors": "D. J. Flannigan and S. A. Shadman",
+      "journal": "arXiv",
+      "year": 2026,
+      "citation_detail": "arXiv:2609.30084",
+      "doi_url": "https://arxiv.org/abs/2609.30084",
+      "link_label": "Read Pre-Print (arXiv)",
+      "takeaway": "Reviews how multimodal ultrafast electron microscopy has matured into a quantitative materials platform, causally linking carrier excitation, momentum-resolved phonon dynamics, defect-controlled phase transformations, and operando device switching across electronic, energy, and quantum materials.",
+      "image": "assets/img/publications/arxiv-2026-uem-platform.jpg",
+      "image_alt": "Schematic overview of ultrafast electron microscopy as an energy-to-structure-to-function probe linking initial excitation, localized energy flow, structural response, and device function across PINEM, time-resolved EELS, diffuse scattering, diffraction, imaging, and operando modalities."
+    }
+  ],
   "heading": "Featured Publications",
   "intro": null,
   "papers": [

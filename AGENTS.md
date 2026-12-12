@@ -12,7 +12,7 @@ All AI agents and human maintainers working in this repository must follow these
 All website text, metadata, publications, and roster entries live **strictly** in JSON data files under `data/`:
 - `data/site_meta.json` — Hero title/subtitle, lab overview, contact/office details, Google Scholar URL, prospective student instructions, and footer disclaimer.
 - `data/research.json` — Core research thrusts and experimental instrumentation/capabilities.
-- `data/publications.json` — Featured publications (`id`, `featured`, `title`, `authors`, `journal`, `year`, `citation_detail`, `doi_url`, `takeaway`, `image`, and required WCAG `image_alt`).
+- `data/publications.json` — Recent publications and pre-prints (`recent_papers`) and featured publications (`papers`) (`id`, `featured`, `title`, `authors`, `journal`, `year`, `citation_detail`, `doi_url`, optional `link_label`, `takeaway`, `image`, and required WCAG `image_alt`).
 - `data/team.json` — Principal Investigator (`pi`), current group members (`current`, where `photo` is optional and defaults to `null` for clean auto-generated initials avatars), and group alumni (`alumni`).
 
 ### Presentation Layer (Layout, Styling & Progressive Enhancement)
