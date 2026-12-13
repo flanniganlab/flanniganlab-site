@@ -616,15 +616,17 @@ main:focus {
 }
 
 .instrumentation-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 1.5rem;
+  align-items: stretch;
 }
 
 .instrument-card {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.6rem;
+  padding: 1.5rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-top: 3px solid var(--accent-primary);
@@ -632,24 +634,34 @@ main:focus {
   box-shadow: var(--shadow-card);
 }
 
+.instrument-card-media {
+  flex: 1.72 1 0;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+
+.instrument-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
 .instrument-figure {
-  margin: 0 0 1.25rem;
-  height: 18rem;
+  margin: 0;
   background-color: var(--bg-figure-frame);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .instrument-figure img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 0.2rem;
+  height: auto;
+  display: block;
 }
 
 .instrument-category {
@@ -675,8 +687,8 @@ main:focus {
 }
 
 .spec-list {
-  margin: auto 0 0;
-  padding: 0.85rem 0 0;
+  margin: 0.25rem 0 0;
+  padding: 0.95rem 0 0;
   border-top: 1px solid var(--border-light);
   list-style: none;
   display: grid;
@@ -1391,7 +1403,7 @@ main:focus {
   }
 
   .instrumentation-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .thrust-grid {
@@ -1457,6 +1469,14 @@ main:focus {
 @media (max-width: 38rem) {
   .hero-covers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .instrument-card-media {
+    grid-template-columns: 1fr;
+  }
+
+  .instrument-figure {
+    max-width: 13rem;
   }
 
   .pub-card {

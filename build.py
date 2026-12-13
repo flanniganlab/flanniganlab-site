@@ -510,13 +510,16 @@ def render_research(research: dict) -> dict:
             )
             specs_html = f'<ul class="spec-list">{items}</ul>'
 
+        card_class = "instrument-card instrument-card-media" if fig_html else "instrument-card"
         inst_cards.append(
-            f'<article class="instrument-card">'
+            f'<article class="{card_class}">'
             f"{fig_html}"
+            f'<div class="instrument-body">'
             f'<p class="instrument-category">{esc(cat)}</p>'
             f"<h3>{esc_rich(title, ctx)}</h3>"
             f"<p>{esc_rich(desc, ctx)}</p>"
             f"{specs_html}"
+            f"</div>"
             f"</article>"
         )
 
