@@ -58,7 +58,7 @@
       {
         "category": "4D Electron Optics Column",
         "title": "200 kV Ultrafast Transmission Electron Microscope",
-        "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond laser-driven photoemission operation with tailored truncated and graphite-encircled LaB<sub>6</sub> cathodes and custom Wehnelt apertures.",
+        "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond / nanosecond laser-driven photoemission operation with tailored truncated LaB<sub>6</sub> cathodes.",
         "specs": [
           "Bright- & dark-field ultrafast real-space imaging",
           "Ultrafast selected-area & convergent-beam diffraction (U-SAED / U-CBED)",
@@ -73,10 +73,12 @@
         "title": "Femtosecond Pump–Probe Laser & Harmonics System",
         "description": "High-energy Yb:KGW regenerative femtosecond laser system (Light Conversion PHAROS & HIRO harmonics) synchronized with precision motorized optical delay lines for stroboscopic excitation from single-kilohertz to megahertz repetition rates.",
         "specs": [
-          "1030 nm fundamental (~300 fs FWHM pulse duration)",
-          "2nd (515 nm), 3rd, and 4th harmonic (258 nm / 4.8 eV UV) generation",
+          "1030 nm fundamental (240 fs pulse duration)",
+          "2nd (515 nm), 3rd (343 nm), and 4th harmonic (258 nm / 4.8 eV UV) generation",
+          "1064 nm fundamental (1 ns pulse duration) Nd:YAG nanosecond laser, TTL triggered, SRS delay generator",
           "Tunable kHz-to-MHz repetition rates for complete thermal dissipation",
-          "Precision motorized delay stage & in situ CCD beam-profile metrology"
+          "Precision motorized delay stage & in-situ beam-profile metrology",
+          "Precision active beam stabilization"
         ],
         "image": null,
         "image_alt": null
@@ -86,7 +88,7 @@
         "title": "High-Sensitivity CMOS Detection & Python Analysis",
         "description": "High-dynamic-range electron detection integrated with custom Python acquisition, registration, and modeling pipelines for randomized stroboscopic delay scanning, sub-pixel drift correction, and finite-element deformation analysis.",
         "specs": [
-          "16-bit Gatan OneView CMOS & Gatan Orius CCD cameras",
+          "16-bit Gatan OneView CMOS with in-situ module & Gatan Orius CCD cameras",
           "Python-driven stage-detector synchronization & automated workflows",
           "Randomized pump–probe time-step protocols to monitor specimen integrity",
           "Automated drift registration, STCP phonon mapping & optical-flow tracking"
