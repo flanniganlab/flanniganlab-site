@@ -284,7 +284,7 @@ def render_site_meta(meta: dict) -> dict:
         )
 
     hero_actions_html = (
-        '<a class="btn btn-hero-primary" href="#publications">Featured Publications</a>'
+        '<a class="btn btn-hero-primary" href="#publications">Select Publications</a>'
         '<a class="btn btn-hero-outline" href="#research">Explore Research</a>'
     )
 
@@ -622,11 +622,15 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
             if card_html:
                 recent_cards.append(card_html)
 
+    kicker_text = str(pub_data.get("section_kicker") or "Select Publications").strip()
+    if not kicker_text:
+        kicker_text = "Select Publications"
+
     recent_section_html = ""
     if recent_cards:
-        recent_heading = str(pub_data.get("recent_heading") or "Recent Publications and Pre-Prints").strip()
+        recent_heading = str(pub_data.get("recent_heading") or "Recent Papers and Pre-Prints").strip()
         if not recent_heading:
-            recent_heading = "Recent Publications and Pre-Prints"
+            recent_heading = "Recent Papers and Pre-Prints"
         raw_recent_intro = pub_data.get("recent_intro")
         recent_intro_html = ""
         if raw_recent_intro is not None and str(raw_recent_intro).strip():
@@ -636,7 +640,7 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
             '<div class="pub-subsection">\n'
             '          <div class="section-header section-header-split">\n'
             "            <div>\n"
-            '              <p class="section-kicker">Select Literature</p>\n'
+            f'              <p class="section-kicker">{esc(kicker_text)}</p>\n'
             f'              <h2 id="recent-publications-heading">{esc(recent_heading)}</h2>\n'
             f"              {recent_intro_html}\n"
             "            </div>\n"
@@ -652,7 +656,7 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
         featured_header_links_html = ""
     else:
         featured_header_class = "section-header section-header-split"
-        featured_kicker_html = '<p class="section-kicker">Select Literature</p>'
+        featured_kicker_html = f'<p class="section-kicker">{esc(kicker_text)}</p>'
         featured_header_links_html = header_links_block
 
     heading = require_non_empty_str(pub_data, "heading", "publications")
@@ -674,6 +678,7 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
         raise BuildValidationError("publications.papers must include at least one featured=true paper.")
 
     return {
+        "PUBLICATIONS_KICKER": esc(kicker_text),
         "RECENT_PUBLICATIONS_SECTION_HTML": recent_section_html,
         "FEATURED_HEADER_CLASS": featured_header_class,
         "FEATURED_KICKER_HTML": featured_kicker_html,
