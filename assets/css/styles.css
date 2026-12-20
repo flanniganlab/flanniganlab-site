@@ -326,8 +326,8 @@ main:focus {
 
 .hero-covers {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
   max-width: 100%;
 }
 
@@ -336,7 +336,7 @@ main:focus {
   background-color: var(--bg-dark-elevated);
   border: 1px solid rgba(203, 213, 225, 0.24);
   border-radius: var(--radius-md);
-  padding: 0.45rem;
+  padding: 0.4rem;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
   display: flex;
   align-items: center;
@@ -345,7 +345,7 @@ main:focus {
   transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.hero-cover-card:hover,
+.hero-cover-card:has(.hero-cover-link):hover,
 .hero-cover-card:focus-within {
   border-color: var(--accent-on-dark);
   transform: translateY(-2px);
@@ -1458,6 +1458,7 @@ main:focus {
   }
 
   .hero-covers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.65rem;
   }
 
