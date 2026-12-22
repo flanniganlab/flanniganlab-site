@@ -4,6 +4,20 @@
   "recent_intro": null,
   "recent_papers": [
     {
+      "id": "chen-2026-arxiv-polar-vortices",
+      "highlight_badge": "Pre-Print",
+      "title": "Deterministic Real-Space Phase Recovery and Gigashot Optical Endurance of Polar Vortices",
+      "authors": "J. Chen, A. Zong, S.-C. Lin, S. A. Shadman, S. Das, R. Ramesh, M. W. Zuerch, and D. J. Flannigan",
+      "journal": "arXiv",
+      "year": 2026,
+      "citation_detail": "arXiv:2612.31580",
+      "doi_url": "https://arxiv.org/abs/2612.31580",
+      "link_label": "Read Pre-Print (arXiv)",
+      "takeaway": "Real-space 4D UEM and geometric phase analysis of freestanding PbTiO<sub>3</sub>/SrTiO<sub>3</sub> superlattice membranes resolve 10 nm polar-vortex pairs, compact non-Volterra topological dislocation strain, and sharp orthogonal domain walls, demonstrating >95% picosecond photoinduced suppression followed by deterministic nanometer-registered recovery and decay-free endurance across 4.8 × 10<sup>9</sup> optical pulses.",
+      "image": "assets/img/publications/arxiv-2026-polar-vortices.jpg",
+      "image_alt": "Five-panel Figure 1 illustrating pulsed-beam 4D UEM and thermionic TEM imaging of freestanding PbTiO3/SrTiO3 polar-vortex superlattice membranes, including the pump-probe optical/electron schematic, real-space bright-field micrographs of 10 nm polar-vortex stripes, and 2D fast-Fourier-transform diffraction patterns."
+    },
+    {
       "id": "zhang-2026-arxiv-vdw-step-conversion",
       "highlight_badge": "Pre-Print",
       "title": "Nanoscale Quality-Factor Collapse and Avoided-Crossing Phonon Conversion at a van der Waals Step",
