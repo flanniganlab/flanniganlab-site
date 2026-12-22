@@ -38,7 +38,7 @@
 
   /* Layout & typography */
   --container-max: 74rem;
-  --header-height: 4.5rem;
+  --header-height: 5.35rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
@@ -1252,6 +1252,10 @@ main:focus {
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-on-dark-muted);
+}
+
+.footer-affiliation + .footer-affiliation {
+  margin-top: 0.18rem;
 }
 
 .footer-secondary {

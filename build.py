@@ -243,16 +243,25 @@ def render_site_meta(meta: dict) -> dict:
     site_url = validate_url(require_non_empty_str(meta, "site_url", "site_meta"), "site_meta.site_url")
     meta_desc = require_non_empty_str(meta, "meta_description", "site_meta")
     group_name = require_non_empty_str(meta, "group_name", "site_meta")
-    affiliation_line = require_non_empty_str(meta, "affiliation_line", "site_meta")
 
-    secondary_affs = meta.get("secondary_affiliations", [])
-    if not isinstance(secondary_affs, list):
-        raise BuildValidationError("site_meta.secondary_affiliations must be a list.")
-    secondary_html = ""
-    if secondary_affs:
-        joined = " · ".join(esc(str(item).strip()) for item in secondary_affs if str(item).strip())
-        if joined:
-            secondary_html = f'<p class="footer-secondary">{joined}</p>'
+    if "affiliation_lines" in meta and meta["affiliation_lines"] is not None:
+        raw_aff_lines = require_list(meta, "affiliation_lines", "site_meta")
+        aff_lines = [str(item).strip() for item in raw_aff_lines if str(item).strip()]
+        if not aff_lines:
+            raise BuildValidationError("site_meta.affiliation_lines must contain at least one non-empty string.")
+    else:
+        affiliation_line = require_non_empty_str(meta, "affiliation_line", "site_meta")
+        secondary_affs = meta.get("secondary_affiliations", [])
+        if not isinstance(secondary_affs, list):
+            raise BuildValidationError("site_meta.secondary_affiliations must be a list.")
+        aff_lines = [affiliation_line] + [str(item).strip() for item in secondary_affs if str(item).strip()]
+
+    header_affs_html = "\n          ".join(
+        f'<span class="brand-affiliation">{esc(line)}</span>' for line in aff_lines
+    )
+    footer_affs_html = "\n        ".join(
+        f'<p class="footer-affiliation">{esc(line)}</p>' for line in aff_lines
+    )
 
     # Hero
     hero = meta.get("hero")
@@ -413,7 +422,7 @@ def render_site_meta(meta: dict) -> dict:
         "SITE_URL": esc(site_url),
         "META_DESCRIPTION": esc(meta_desc),
         "GROUP_NAME": esc(group_name),
-        "AFFILIATION_SHORT": esc(affiliation_line),
+        "HEADER_AFFILIATIONS_HTML": header_affs_html,
         "HERO_EYEBROW_HTML": hero_eyebrow_html,
         "HERO_TITLE": esc(hero_title),
         "HERO_SUBTITLE_HTML": hero_subtitle_html,
@@ -429,8 +438,7 @@ def render_site_meta(meta: dict) -> dict:
         "JOIN_TRACKS_HTML": "\n            ".join(tracks_parts),
         "CONTACT_CARD_HTML": contact_card_html,
         "FOOTER_GROUP_NAME": esc(group_name),
-        "FOOTER_AFFILIATION": esc(affiliation_line),
-        "FOOTER_SECONDARY_AFFILIATIONS": secondary_html,
+        "FOOTER_AFFILIATIONS_HTML": footer_affs_html,
         "FOOTER_LINKS_HTML": "\n        ".join(footer_links),
         "FOOTER_DISCLAIMER": esc(disclaimer),
         "COPYRIGHT_YEAR": esc(copyright_year),

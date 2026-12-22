@@ -3,9 +3,10 @@
   "site_url": "https://www.flanniganlab.org",
   "meta_description": "Official website of the Flannigan Lab (Prof. David J. Flannigan) in the Department of Chemical Engineering and Materials Science at the University of Minnesota. Advancing 4D ultrafast electron microscopy (UEM) to image nonequilibrium atomic-to-nanoscale dynamics in quantum and energy materials.",
   "group_name": "Flannigan Lab",
-  "affiliation_line": "Department of Chemical Engineering and Materials Science | University of Minnesota",
-  "secondary_affiliations": [
-    "Graduate Faculty in Chemical Physics"
+  "affiliation_lines": [
+    "Department of Chemical Engineering and Materials Science",
+    "Department of Chemistry (Chemical Physics Program)",
+    "University of Minnesota"
   ],
   "hero": {
     "eyebrow": null,
@@ -83,7 +84,7 @@
       },
       {
         "role": "UMN Undergraduate Researchers",
-        "instructions": "Current University of Minnesota undergraduates interested in academic-year research, UROP projects, or summer nanomaterials research should email Prof. Flannigan (flan0076@umn.edu) with an unofficial transcript, resume/CV, and a short paragraph describing your scientific interests."
+        "instructions": "Current University of Minnesota undergraduates interested in academic-year research, UROP projects, or summer research should email Prof. Flannigan (flan0076@umn.edu) with an unofficial transcript, resume/CV, and a short paragraph describing your scientific interests."
       }
     ]
   },
