@@ -292,11 +292,6 @@ def render_site_meta(meta: dict) -> dict:
             hero, "hero-featured-video", "site_meta.hero", required=True, lazy_img=False
         )
 
-    hero_actions_html = (
-        '<a class="btn btn-hero-primary" href="#publications">Select Publications</a>'
-        '<a class="btn btn-hero-outline" href="#research">Explore Research</a>'
-    )
-
     # Overview
     overview = meta.get("overview")
     if not isinstance(overview, dict):
@@ -428,7 +423,6 @@ def render_site_meta(meta: dict) -> dict:
         "HERO_SUBTITLE_HTML": hero_subtitle_html,
         "HERO_FEATURED_VIDEO_HTML": hero_featured_video_html,
         "HERO_COVERS_HTML": "\n          ".join(covers_parts),
-        "HERO_ACTIONS_HTML": hero_actions_html,
         "OVERVIEW_HEADING": esc(overview_heading),
         "OVERVIEW_LEAD_HTML": overview_lead_html,
         "OVERVIEW_PARAGRAPHS_HTML": overview_paras_html,
