@@ -49,7 +49,7 @@
     "heading": "About the Lab",
     "lead": null,
     "paragraphs": [
-      "The Flannigan Lab combines transmission electron microscopy with femtosecond laser systems (4D UEM) to directly image and diffract nonequilibrium atomic-to-nanoscale dynamics in space and time. By correlating local defect and interfacial structure with ultrafast lattice, charge, and phase responses, we investigate fundamental processes across perovskite oxides, 2D van der Waals crystals, wide-bandgap semiconductors, strongly correlated materials, and beam-sensitive matter. Alongside materials discovery, we advance pulsed-electron beam physics and build modern computational, Python-driven, and AI-enabled UEM frameworks for quantitative ultrafast imaging."
+      "The Flannigan Lab studies non-equilibrium materials behaviors - from the atomic to the mesoscale and from femtoseconds to seconds or longer. Our primary experimental method is ultrafast electron microscopy (UEM), which combines femtosecond / nanosecond pulsed lasers and transmission electron microscopy (TEM). With UEM, we track non-equilibrium behaviors with picosecond + nanometer resolutions in real space and sub-picosecond + unit-cell dimensions in reciprocal space. Alongside the materials discovery enabled by our UEM instrumentation and methods, we advance pulsed-electron beam physics and build modern computational, Python-driven, and AI-enabled UEM frameworks for quantitative ultrafast electron scattering."
     ]
   },
   "links": {
