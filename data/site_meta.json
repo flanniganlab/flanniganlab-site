@@ -49,7 +49,7 @@
     "heading": "About the Lab",
     "lead": null,
     "paragraphs": [
-      "The Flannigan Lab studies non-equilibrium materials behaviors - from the atomic to the mesoscale and from femtoseconds to seconds or longer. Our primary experimental method is ultrafast electron microscopy (UEM), which combines femtosecond / nanosecond pulsed lasers and transmission electron microscopy (TEM). With UEM, we track non-equilibrium behaviors with picosecond + nanometer resolutions in real space and sub-picosecond + unit-cell dimensions in reciprocal space. Alongside the materials discovery enabled by our UEM instrumentation and methods, we advance pulsed-electron beam physics and build modern computational, Python-driven, and AI-enabled UEM frameworks for quantitative ultrafast electron scattering."
+      "Material function is ultimately decided far from equilibrium—in the fleeting instants when energy flows across atoms, defects, and interfaces to drive structural, electronic, and quantum transformations. The Flannigan Lab develops and applies cutting-edge ultrafast electron scattering methods that pair pulsed lasers with precisely timed electron packets to watch matter evolve directly in space and time, from atomic to mesoscale lengths and femtoseconds to seconds. By uniting fundamental advances in pulsed-electron beam physics with modern computational and AI-enabled frameworks, we uncover the non-equilibrium principles governing next-generation electronic, energy, and quantum materials."
     ]
   },
   "links": {
