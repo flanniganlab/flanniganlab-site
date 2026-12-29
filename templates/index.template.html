@@ -68,9 +68,12 @@
     <section class="section section-overview" aria-labelledby="overview-heading">
       <div class="container overview-block">
         <h2 id="overview-heading">{{OVERVIEW_HEADING}}</h2>
-        <div class="overview-body">
-          {{OVERVIEW_LEAD_HTML}}
-          {{OVERVIEW_PARAGRAPHS_HTML}}
+        <div class="{{OVERVIEW_LAYOUT_CLASS}}">
+          {{OVERVIEW_MEDIA_HTML}}
+          <div class="overview-body">
+            {{OVERVIEW_LEAD_HTML}}
+            {{OVERVIEW_PARAGRAPHS_HTML}}
+          </div>
         </div>
       </div>
     </section>

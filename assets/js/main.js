@@ -152,4 +152,64 @@
       motionQuery.addListener(onMotionChange);
     }
   }
+
+  // 4. Match Overview Media Height Precisely to Overview Paragraph Height
+  var overviewLayout = document.querySelector(".overview-layout-media");
+  var overviewFigure = overviewLayout ? overviewLayout.querySelector(".overview-figure") : null;
+  var overviewBody = overviewLayout ? overviewLayout.querySelector(".overview-body") : null;
+
+  function syncOverviewFigureHeight() {
+    if (!overviewFigure || !overviewBody) {
+      return;
+    }
+    var mediaFrame = overviewFigure.querySelector(".media-frame");
+    var captionEl = overviewFigure.querySelector(".media-caption");
+    if (window.matchMedia && window.matchMedia("(max-width: 38rem)").matches) {
+      overviewFigure.style.width = "";
+      overviewFigure.style.height = "";
+      overviewFigure.style.marginTop = "";
+      if (mediaFrame) {
+        mediaFrame.style.width = "";
+        mediaFrame.style.height = "";
+      }
+      return;
+    }
+    // Two synchronous passes converge cleanly if column width shifts line wrapping
+    for (var pass = 0; pass < 2; pass++) {
+      var bodyRect = overviewBody.getBoundingClientRect();
+      var firstPara = overviewBody.querySelector("p");
+      var paraRect = firstPara ? firstPara.getBoundingClientRect() : bodyRect;
+      // Offset ~4px top/bottom half-leading so top of GIF aligns with cap-height of line 1
+      // and bottom of caption aligns with baseline of the final paragraph line
+      var leadingTrim = 4;
+      var targetTotalHeight = Math.max(80, paraRect.height - leadingTrim * 2);
+
+      var captionExtra = 0;
+      if (captionEl) {
+        var capStyle = window.getComputedStyle(captionEl);
+        var capMarginTop = parseFloat(capStyle.marginTop) || 0;
+        captionExtra = captionEl.getBoundingClientRect().height + capMarginTop;
+      }
+
+      var sidePx = Math.max(120, Math.round(targetTotalHeight - captionExtra));
+      overviewFigure.style.marginTop = leadingTrim + "px";
+      overviewFigure.style.width = sidePx + "px";
+      if (mediaFrame) {
+        mediaFrame.style.width = sidePx + "px";
+        mediaFrame.style.height = sidePx + "px";
+        overviewFigure.style.height = "auto";
+      } else {
+        overviewFigure.style.height = sidePx + "px";
+      }
+    }
+  }
+
+  if (overviewFigure && overviewBody) {
+    syncOverviewFigureHeight();
+    window.addEventListener("load", syncOverviewFigureHeight);
+    window.addEventListener("resize", syncOverviewFigureHeight);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncOverviewFigureHeight);
+    }
+  }
 })();

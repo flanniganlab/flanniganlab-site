@@ -137,6 +137,14 @@ def render_media_figure(
     lazy_img: bool = True,
     allow_link: bool = False,
 ) -> str:
+    raw_caption = entry.get("caption")
+    caption_html = ""
+    if isinstance(raw_caption, str) and raw_caption.strip():
+        caption_html = (
+            f'<figcaption class="media-caption">'
+            f'{esc_rich(raw_caption.strip(), f"{context}.caption")}</figcaption>'
+        )
+
     video_val = entry.get("video")
     has_video = video_val is not None and (not isinstance(video_val, str) or video_val.strip() != "")
     if has_video:
@@ -157,6 +165,7 @@ def render_media_figure(
             '<span class="video-toggle-label">Pause</span>'
             "</button>"
             "</div>"
+            f"{caption_html}"
             "</figure>"
         )
 
@@ -173,6 +182,8 @@ def render_media_figure(
             )
         else:
             inner = img_tag
+        if caption_html:
+            return f'<figure class="{figure_class}"><div class="media-frame">{inner}</div>{caption_html}</figure>'
         return f'<figure class="{figure_class}">{inner}</figure>'
 
     if required:
@@ -297,6 +308,12 @@ def render_site_meta(meta: dict) -> dict:
     if not isinstance(overview, dict):
         raise BuildValidationError("site_meta.overview must be an object.")
     overview_heading = require_non_empty_str(overview, "heading", "site_meta.overview")
+    overview_media_html = render_media_figure(
+        overview, "overview-figure", "site_meta.overview", required=False, lazy_img=False
+    )
+    overview_layout_class = (
+        "overview-layout overview-layout-media" if overview_media_html else "overview-layout"
+    )
     raw_lead = overview.get("lead")
     overview_lead_html = ""
     if raw_lead is not None and str(raw_lead).strip():
@@ -424,6 +441,8 @@ def render_site_meta(meta: dict) -> dict:
         "HERO_FEATURED_VIDEO_HTML": hero_featured_video_html,
         "HERO_COVERS_HTML": "\n          ".join(covers_parts),
         "OVERVIEW_HEADING": esc(overview_heading),
+        "OVERVIEW_LAYOUT_CLASS": overview_layout_class,
+        "OVERVIEW_MEDIA_HTML": overview_media_html,
         "OVERVIEW_LEAD_HTML": overview_lead_html,
         "OVERVIEW_PARAGRAPHS_HTML": overview_paras_html,
         "_PUB_HEADER_BTNS_HTML": "\n            ".join(pub_header_btns),

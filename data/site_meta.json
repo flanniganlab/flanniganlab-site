@@ -48,6 +48,9 @@
   "overview": {
     "heading": "About the Lab",
     "lead": null,
+    "image": "assets/img/research/ge-coherent-phonons-uem.gif",
+    "image_alt": "Continuously looping 4D ultrafast electron microscopy movie showing femtosecond-photoexcited coherent acoustic-phonon wavefronts propagating across single-crystal germanium on picosecond timescales.",
+    "caption": "Coherent acoustic phonons in Ge",
     "paragraphs": [
       "Material function is ultimately decided far from equilibrium—in the fleeting instants when energy flows across atoms, defects, and interfaces to drive structural, electronic, and quantum transformations. The Flannigan Lab develops and applies cutting-edge ultrafast electron scattering methods that pair pulsed lasers with precisely timed electron packets to watch matter evolve directly in space and time, from atomic to mesoscale lengths and femtoseconds to seconds. By uniting fundamental advances in pulsed-electron beam physics with modern computational and AI-enabled frameworks, we uncover the non-equilibrium principles governing next-generation electronic, energy, and quantum materials."
     ]
