@@ -668,7 +668,7 @@ main:focus {
 
 .instrumentation-grid {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.15rem;
   align-items: stretch;
 }
 
@@ -677,7 +677,7 @@ main:focus {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.2rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-top: 3px solid var(--accent-primary);
@@ -686,10 +686,10 @@ main:focus {
 }
 
 .instrument-card-media {
-  flex: 1.72 1 0;
+  flex: 1.55 1 0;
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: 1.3rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.95rem;
   align-items: start;
 }
 
@@ -702,7 +702,7 @@ main:focus {
 
 .instrument-figure {
   margin: 0;
-  background-color: var(--bg-figure-frame);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -717,7 +717,7 @@ main:focus {
 
 .instrument-category {
   margin: 0 0 0.35rem;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -725,8 +725,8 @@ main:focus {
 }
 
 .instrument-card h3 {
-  margin: 0 0 0.65rem;
-  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.3;
 }

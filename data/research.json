@@ -80,8 +80,8 @@
           "Precision motorized delay stage & in-situ beam-profile metrology",
           "Precision active beam stabilization"
         ],
-        "image": null,
-        "image_alt": null
+        "image": "assets/img/research/laser-harmonics.jpg",
+        "image_alt": "Photograph of 515 nm second-harmonic femtosecond laser light propagating through waveplates, lenses, and mirror mounts across the Flannigan Lab optical table."
       },
       {
         "category": "Detection & Computational Workflows",
@@ -93,8 +93,8 @@
           "Randomized pump–probe time-step protocols to monitor specimen integrity",
           "Automated drift registration, STCP phonon mapping & optical-flow tracking"
         ],
-        "image": null,
-        "image_alt": null
+        "image": "assets/img/research/stcp-dispersion-workflow.jpg",
+        "image_alt": "Two-panel Python computational workflow figure showing a contour-tracked 4D UEM space-time wavefield of 6.71 km/s Lamb wavepackets above a 2D spatiotemporal Fourier dispersion map overlaid with elastodynamic S0-S1 avoided-crossing branches."
       }
     ]
   }
