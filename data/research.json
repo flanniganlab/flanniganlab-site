@@ -61,9 +61,15 @@
         "description": "Modified FEI Tecnai Femto (Thermo Fisher Scientific) 200 kV platform capable of dual continuous-wave thermionic and femtosecond / nanosecond laser-driven photoemission operation with tailored truncated LaB<sub>6</sub> cathodes.",
         "specs": [
           "Bright- & dark-field ultrafast real-space imaging",
+          "Demonstrated 1 nm + 1 ps bright-field real-space resolution",
           "Ultrafast selected-area & convergent-beam diffraction (U-SAED / U-CBED)",
+          "Demonstrated 500 fs U-SAED / U-CBED temporal resolution",
           "Picosecond Fresnel / Lorentz magnetic imaging",
-          "Timed single-electron packet & low-dose pulsed-beam operation"
+          "Timed single-electron packet & low-dose pulsed-beam operation",
+          "Free Lens Control & variable accelerating voltage for near-zero-field objective regions and extra-long low-q camera lengths",
+          "LN<sub>2</sub> double-tilt (90 to ~400 K), rotation, and single-tilt single- & multi-specimen holders",
+          "Decoupled 50-ton (3-ft-thick) sub-basement vibration-isolation concrete slab with isolated utility chase",
+          "<0.1 °C (24-hr) thermal stability, ISO 5 HEPA low-velocity (<5 m/min) airflow & elastomer-suspended acoustic ceiling/wall damping"
         ],
         "image": "assets/img/research/uem-column.jpg",
         "image_alt": "Photograph of the Flannigan Lab 200 kV FEI Tecnai Femto ultrafast transmission electron microscope column showing the side-mounted optical periscope breadboard, laser entry ports, and viewing chamber."
@@ -74,9 +80,11 @@
         "description": "High-energy Yb:KGW regenerative femtosecond laser system (Light Conversion PHAROS & HIRO harmonics) synchronized with precision motorized optical delay lines for stroboscopic excitation from single-kilohertz to megahertz repetition rates.",
         "specs": [
           "1030 nm fundamental (240 fs pulse duration)",
+          "6 W average power (30 kHz – 1 MHz) & 0.18 mJ pulse energy (<30 kHz)",
           "2nd (515 nm), 3rd (343 nm), and 4th harmonic (258 nm / 4.8 eV UV) generation",
-          "1064 nm fundamental (1 ns pulse duration) Nd:YAG nanosecond laser, TTL triggered, SRS delay generator",
           "Tunable kHz-to-MHz repetition rates for complete thermal dissipation",
+          "1064 nm (1 ns pulse duration) Bright Solutions Wedge HF Nd:YAG nanosecond laser, TTL-triggered, SRS delay generator",
+          "Nanosecond excitation: 0.18 mJ pulse energy at 10 kHz (1.8 W average power, tunable up to 100 kHz)",
           "Precision motorized delay stage & in-situ beam-profile metrology",
           "Precision active beam stabilization"
         ],
@@ -89,9 +97,13 @@
         "description": "High-dynamic-range electron detection integrated with custom Python acquisition, registration, and modeling pipelines for randomized stroboscopic delay scanning, sub-pixel drift correction, and finite-element deformation analysis.",
         "specs": [
           "16-bit Gatan OneView CMOS with in-situ module & Gatan Orius CCD cameras",
+          "OneView frame rates: 25 fps full-chip (4096 × 4096), 200 fps (1024 × 1024) & up to 300 fps (512 × 512)",
           "Python-driven stage-detector synchronization & automated workflows",
           "Randomized pump–probe time-step protocols to monitor specimen integrity",
-          "Automated drift registration, STCP phonon mapping & optical-flow tracking"
+          "Python-driven automated image processing, filtering & high-throughput analysis of large image-data volumes",
+          "Automated sub-pixel drift registration & space–time contour (STCP) phonon mapping",
+          "2D optical-flow wavefield & velocity-vector tracking",
+          "2D spatiotemporal Fourier dispersion, geometric-phase & elastodynamic modeling"
         ],
         "image": "assets/img/research/stcp-dispersion-workflow.jpg",
         "image_alt": "Two-panel Python computational workflow figure showing a contour-tracked 4D UEM space-time wavefield of 6.71 km/s Lamb wavepackets above a 2D spatiotemporal Fourier dispersion map overlaid with elastodynamic S0-S1 avoided-crossing branches."

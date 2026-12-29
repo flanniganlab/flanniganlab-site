@@ -667,41 +667,38 @@ main:focus {
 }
 
 .instrumentation-grid {
-  display: flex;
-  gap: 1.15rem;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
 }
 
 .instrument-card {
-  flex: 1 1 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.2rem;
+  padding: 1.4rem 1.6rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
-  border-top: 3px solid var(--accent-primary);
+  border-left: 4px solid var(--accent-primary);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
 }
 
 .instrument-card-media {
-  flex: 1.55 1 0;
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 0.95rem;
-  align-items: start;
+  grid-template-columns: 10.25rem minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: stretch;
 }
 
 .instrument-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 100%;
 }
 
 .instrument-figure {
   margin: 0;
+  align-self: start;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
@@ -716,8 +713,8 @@ main:focus {
 }
 
 .instrument-category {
-  margin: 0 0 0.35rem;
-  font-size: 0.74rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -725,25 +722,27 @@ main:focus {
 }
 
 .instrument-card h3 {
-  margin: 0 0 0.6rem;
-  font-size: 1.08rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.18rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.instrument-card p {
-  margin: 0 0 1.1rem;
+.instrument-card p:not(.instrument-category) {
+  margin: 0 0 1rem;
   font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .spec-list {
-  margin: 0.25rem 0 0;
-  padding: 0.95rem 0 0;
+  margin: auto 0 0;
+  padding: 0.9rem 0 0;
   border-top: 1px solid var(--border-light);
   list-style: none;
   display: grid;
-  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.5rem;
 }
 
 .spec-list li {
@@ -1457,10 +1456,6 @@ main:focus {
     grid-template-columns: 1fr;
   }
 
-  .instrumentation-grid {
-    flex-direction: column;
-  }
-
   .thrust-grid {
     grid-template-columns: 1fr;
   }
@@ -1473,6 +1468,9 @@ main:focus {
 }
 
 @media (max-width: 48rem) {
+  .spec-list {
+    grid-template-columns: 1fr;
+  }
   .section {
     padding: 3.5rem 0;
   }
