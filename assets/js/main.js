@@ -158,6 +158,36 @@
   var overviewFigure = overviewLayout ? overviewLayout.querySelector(".overview-figure") : null;
   var overviewBody = overviewLayout ? overviewLayout.querySelector(".overview-body") : null;
 
+  function measureCapOffsets(paraEl) {
+    var style = window.getComputedStyle(paraEl);
+    var fontSize = parseFloat(style.fontSize) || 17;
+    var lineHeight = parseFloat(style.lineHeight) || fontSize * 1.72;
+    var topTrim = Math.round(fontSize * 0.53);
+    var bottomTrim = Math.round(fontSize * 0.3);
+
+    try {
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.font = style.font || (style.fontWeight + " " + fontSize + "px " + style.fontFamily);
+        var m = ctx.measureText("M");
+        if (
+          typeof m.fontBoundingBoxAscent === "number" &&
+          typeof m.fontBoundingBoxDescent === "number" &&
+          typeof m.actualBoundingBoxAscent === "number"
+        ) {
+          var baselineFromLineTop =
+            (lineHeight + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+          topTrim = Math.max(0, Math.round(baselineFromLineTop - m.actualBoundingBoxAscent));
+          bottomTrim = Math.max(0, Math.round((lineHeight - baselineFromLineTop) * 0.65));
+        }
+      }
+    } catch (e) {
+      // Keep proportional fallbacks if canvas font metrics are unavailable
+    }
+    return { topTrim: topTrim, bottomTrim: bottomTrim };
+  }
+
   function syncOverviewFigureHeight() {
     if (!overviewFigure || !overviewBody) {
       return;
@@ -174,15 +204,17 @@
       }
       return;
     }
+    var firstPara = overviewBody.querySelector("p");
+    var offsets = firstPara ? measureCapOffsets(firstPara) : { topTrim: 9, bottomTrim: 5 };
+
     // Two synchronous passes converge cleanly if column width shifts line wrapping
     for (var pass = 0; pass < 2; pass++) {
       var bodyRect = overviewBody.getBoundingClientRect();
-      var firstPara = overviewBody.querySelector("p");
       var paraRect = firstPara ? firstPara.getBoundingClientRect() : bodyRect;
-      // Offset ~4px top/bottom half-leading so top of GIF aligns with cap-height of line 1
-      // and bottom of caption aligns with baseline of the final paragraph line
-      var leadingTrim = 4;
-      var targetTotalHeight = Math.max(80, paraRect.height - leadingTrim * 2);
+      var targetTotalHeight = Math.max(
+        80,
+        paraRect.height - offsets.topTrim - offsets.bottomTrim
+      );
 
       var captionExtra = 0;
       if (captionEl) {
@@ -192,7 +224,7 @@
       }
 
       var sidePx = Math.max(120, Math.round(targetTotalHeight - captionExtra));
-      overviewFigure.style.marginTop = leadingTrim + "px";
+      overviewFigure.style.marginTop = offsets.topTrim + "px";
       overviewFigure.style.width = sidePx + "px";
       if (mediaFrame) {
         mediaFrame.style.width = sidePx + "px";
