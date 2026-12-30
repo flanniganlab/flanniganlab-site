@@ -698,6 +698,42 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
     if len(featured_cards) == 0:
         raise BuildValidationError("publications.papers must include at least one featured=true paper.")
 
+    foundational_cards = []
+    if "foundational_papers" in pub_data and pub_data["foundational_papers"] is not None:
+        foundational_items = require_list(pub_data, "foundational_papers", "publications", allow_empty=True)
+        for idx, paper in enumerate(foundational_items):
+            card_html = render_paper_card(
+                paper, f"publications.foundational_papers[{idx}]", seen_ids, require_featured_flag=False
+            )
+            if card_html:
+                foundational_cards.append(card_html)
+
+    foundational_section_html = ""
+    if foundational_cards:
+        foundational_heading = str(
+            pub_data.get("foundational_heading") or "Foundational & Pioneering Papers"
+        ).strip()
+        if not foundational_heading:
+            foundational_heading = "Foundational & Pioneering Papers"
+        raw_foundational_intro = pub_data.get("foundational_intro")
+        foundational_intro_html = ""
+        if raw_foundational_intro is not None and str(raw_foundational_intro).strip():
+            foundational_intro_html = f'<p class="section-intro">{esc(str(raw_foundational_intro).strip())}</p>'
+        foundational_grid_html = "\n          ".join(foundational_cards)
+        foundational_section_html = (
+            '<div class="pub-subsection">\n'
+            '          <div class="section-header">\n'
+            "            <div>\n"
+            f'              <h2 id="foundational-publications-heading">{esc(foundational_heading)}</h2>\n'
+            f"              {foundational_intro_html}\n"
+            "            </div>\n"
+            "          </div>\n"
+            '          <div class="publications-list">\n'
+            f"          {foundational_grid_html}\n"
+            "          </div>\n"
+            "        </div>"
+        )
+
     return {
         "PUBLICATIONS_KICKER": esc(kicker_text),
         "RECENT_PUBLICATIONS_SECTION_HTML": recent_section_html,
@@ -707,6 +743,7 @@ def render_publications(pub_data: dict, pub_header_btns_html: str) -> dict:
         "PUBLICATIONS_HEADING": esc(heading),
         "PUBLICATIONS_INTRO_HTML": intro_html,
         "PUBLICATIONS_GRID_HTML": "\n          ".join(featured_cards),
+        "FOUNDATIONAL_PUBLICATIONS_SECTION_HTML": foundational_section_html,
     }
 
 

@@ -119,5 +119,48 @@
       "image": "assets/img/publications/jpca-cover-2020.jpg",
       "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) showing a red femtosecond pump pulse and green photoelectron packet probing acoustic ripples on a stepped crystal above a picosecond filmstrip."
     }
+  ],
+  "foundational_heading": "Foundational & Pioneering Papers",
+  "foundational_intro": null,
+  "foundational_papers": [
+    {
+      "id": "cremons-2016-ncomms-defect-phonons",
+      "highlight_badge": null,
+      "title": "Femtosecond Electron Imaging of Defect-Modulated Phonon Dynamics",
+      "authors": "D. R. Cremons, D. A. Plemmons, and D. J. Flannigan",
+      "journal": "Nature Communications",
+      "year": 2016,
+      "citation_detail": "7, 11230",
+      "doi_url": "https://doi.org/10.1038/ncomms11230",
+      "takeaway": "First direct real-space visualization of nanoscale coherent acoustic-phonon wavefronts, resolving sub-picosecond nucleation, dispersion, and strain-field steering at individual atomic-scale crystal defects via bright-field ultrafast electron microscopy.",
+      "image": "assets/img/publications/ncomms-2016-defect-phonons.jpg",
+      "image_alt": "Sixteen-panel Figure 2 showing real-space femtosecond electron imaging of single-phonon wavefronts in Ge and WSe2, pairing bright-field reference micrographs with picosecond three-dimensional wavefront surface plots and time-domain intensity oscillations."
+    },
+    {
+      "id": "barwick-2009-nature-pinem",
+      "highlight_badge": null,
+      "title": "Photon-Induced Near-Field Electron Microscopy",
+      "authors": "B. Barwick, D. J. Flannigan, and A. H. Zewail",
+      "journal": "Nature",
+      "year": 2009,
+      "citation_detail": "462, 902–906",
+      "doi_url": "https://doi.org/10.1038/nature08662",
+      "takeaway": "Introduces photon-induced near-field electron microscopy (PINEM), demonstrating quantized multiple-photon absorption and stimulated emission by free electrons traversing nanoscale evanescent fields and launching modern free-electron quantum optics.",
+      "image": "assets/img/publications/nature-2009-pinem.jpg",
+      "image_alt": "Figure 2 showing photon-induced near-field electron microscopy (PINEM) of an individual carbon nanotube, pairing a bright-field reference micrograph, 50 nm spatial evanescent-field gradient, and 130 fs temporal decay curve with nine energy-filtered femtosecond UEM near-field images from -600 fs to +600 fs."
+    },
+    {
+      "id": "flannigan-2005-nature-sbsl-plasma",
+      "highlight_badge": null,
+      "title": "Plasma Formation and Temperature Measurement during Single-Bubble Cavitation",
+      "authors": "D. J. Flannigan and K. S. Suslick",
+      "journal": "Nature",
+      "year": 2005,
+      "citation_detail": "434, 52–55",
+      "doi_url": "https://doi.org/10.1038/nature03361",
+      "takeaway": "First observation of discrete atomic, molecular, and ionic emission lines in single-bubble sonoluminescence, providing direct spectroscopic evidence of an ionized hot plasma core and quantitative intracavity emission temperatures during acoustic collapse.",
+      "image": "assets/img/publications/nature-2005-sbsl-plasma.jpg",
+      "image_alt": "Two-panel Figure 2 showing single-bubble sonoluminescence spectra from 85% aqueous sulfuric acid across 2.3 to 5.5 bar with blackbody continuum fits and emergent red/near-infrared argon atomic emission lines, above a baseline-subtracted 4s-4p argon plasma emission spectrum matched to a 15,200 K calculated simulation."
+    }
   ]
 }
