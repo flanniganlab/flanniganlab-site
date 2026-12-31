@@ -90,34 +90,6 @@
       "takeaway": "Directly resolves nanometer-scale vibrational frequency softening and exponential stiffness recovery extending tens to hundreds of nanometers from individual atomic-layer surface steps in 2H-MoS<sub>2</sub>, explained via anisotropic interlayer expansion and basal-plane bending.",
       "image": "assets/img/publications/nanolett-2021-step-softening.jpg",
       "image_alt": "4D UEM micrograph of a crystal step edge in 2H-MoS2 paired with plots of gigahertz phonon frequency versus nanometer distance showing localized vibrational softening at the step discontinuity."
-    },
-    {
-      "id": "reisbick-2021-jpclett",
-      "featured": true,
-      "highlight_badge": "Front Cover",
-      "title": "Coherent Phonon Disruption and Lock-In during a Photoinduced Charge-Density-Wave Phase Transition",
-      "authors": "S. A. Reisbick, Y. Zhang, J. Chen, P. E. Engen, and D. J. Flannigan",
-      "journal": "The Journal of Physical Chemistry Letters",
-      "year": 2021,
-      "citation_detail": "12 (27), 6439–6447",
-      "doi_url": "https://doi.org/10.1021/acs.jpclett.1c01673",
-      "takeaway": "Correlative 4D UEM imaging and ultrafast electron diffraction reveal how early incommensurate CDW domain growth in 1T-TaS<sub>2</sub> disrupts coherent acoustic phonons before locking into high-velocity, defect-seeded hybridized wave trains.",
-      "image": "assets/img/publications/jpcl-cover-2021.jpg",
-      "image_alt": "Front cover of The Journal of Physical Chemistry Letters (July 15, 2021) illustrating an undulating yellow-green charge-density-wave potential surface above an optically excited atomic crystal lattice."
-    },
-    {
-      "id": "reisbick-2020-jpca",
-      "featured": true,
-      "highlight_badge": "Front Cover",
-      "title": "Influence of Discrete Defects on Observed Acoustic-Phonon Dynamics in Layered Materials Probed with Ultrafast Electron Microscopy",
-      "authors": "S. A. Reisbick, Y. Zhang, and D. J. Flannigan",
-      "journal": "The Journal of Physical Chemistry A",
-      "year": 2020,
-      "citation_detail": "124 (29), 1877–1884",
-      "doi_url": "https://doi.org/10.1021/acs.jpca.9b12026",
-      "takeaway": "Demonstrates how discrete nanoscale structural defects in layered van der Waals crystals govern local nucleation, reflection, and interference of photoexcited coherent acoustic-phonon wave trains imaged on picosecond timescales.",
-      "image": "assets/img/publications/jpca-cover-2020.jpg",
-      "image_alt": "Front cover of The Journal of Physical Chemistry A Time-Resolved Microscopy Special Issue (July 23, 2020) showing a red femtosecond pump pulse and green photoelectron packet probing acoustic ripples on a stepped crystal above a picosecond filmstrip."
     }
   ],
   "foundational_heading": "Foundational & Pioneering Papers",
